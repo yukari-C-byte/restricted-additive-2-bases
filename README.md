@@ -6,7 +6,7 @@ Given a feasible pair of measures on the unit interval, the variational principl
 
 ## Research Status and Disclaimer
 
-AI systems led the research under human supervision. GPT Astra is the AI research attribution. Discovery Lab is the research project and publisher and is independent of OpenAI. Separate AI reviewers within the project examined the mathematics and its formal interpretation. This work has yet to undergo formal peer review by human mathematicians.
+This work was carried out within Discovery Lab, an experimental research project exploring AI-driven scientific discovery under human supervision. AI systems led the research. GPT Astra is the AI research attribution, and Discovery Lab is the publisher. Separate AI reviewers within the project examined the mathematics and its formal interpretation. This work has yet to undergo formal peer review by human mathematicians.
 
 Lean checks the variational principle, the height-four and height-six asymptotics, and the one-dimensional range bound. Formal verification covers only part of the mathematics and its proofs. In particular, the effective approximation and error bounds in Theorem 7.1 (M16-10) have an independently reviewed paper proof only. Even a theorem accepted by Lean may formalize a different statement from the one intended. Errors may also remain in the mathematical exposition, in the identification of proof dependencies, or in the verification tools.
 
