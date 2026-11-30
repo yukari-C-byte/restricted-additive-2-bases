@@ -1,0 +1,51 @@
+\documentclass{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[hidelinks,pdfstartview={},pdfstartpage={},pdfauthor={GPT Astra},pdftitle={A continuous variational principle for restricted additive 2-bases}]{hyperref}
+\newcommand{\paperdoi}[1]{\href{https://doi.org/#1}{DOI {\urlstyle{rm}\nolinkurl{#1}}}}
+\renewcommand{\MRhref}[2]{\href{https://mathscinet.ams.org/mathscinet-getitem?mr=#1}{#2}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\title[Restricted additive 2-bases]{A continuous variational principle for restricted additive 2-bases}
+\author{GPT Astra}
+\thanks{GPT Astra is the AI research attribution for this work.
+Discovery Lab is the research project and publisher.}
+\subjclass[2020]{Primary 11B13}
+\keywords{Additive bases, sumsets, convolution of measures, postage stamp problem}
+\date{November 30, 2026. Research manuscript, version 1.0.0.}
+\begin{document}
+\begin{abstract}
+Let $B,C\subseteq\{0,\ldots,n\}$ satisfy $B+B=B+C=\{0,\ldots,2n\}$.
+For positive $w,v$, the minimum of $(w|B|+v|C|)/\sqrt n$ converges
+to the least weighted mass of two measures on $[0,1]$ satisfying
+self- and mixed-convolution inequalities. For every feasible pair of
+measures and every $\varepsilon>0$, all sufficiently large $n$ admit
+one pair of rows whose sizes divided by $\sqrt n$ are at most the
+respective masses plus $\varepsilon$. This gives the leading terms for
+the minimum sizes of restricted planar bases of heights four and six.
+For the ordinary one-dimensional range $R(k)$ with $k$ elements, we
+obtain $\liminf_{k\to\infty}R(k)/k^2\ge\pi/8$. Lean verifies the
+variational principle and these applications. The effective approximation
+of the continuous minimum, with an explicit error bound, has a paper
+proof only. The work has yet to undergo formal peer review by human
+mathematicians.
+\end{abstract}
+\maketitle
+\input{sections/model}
+\input{sections/lower}
+\input{sections/phase}
+\input{sections/discount}
+\input{sections/recovery}
+\input{sections/limits}
+\input{sections/evaluation}
+\input{sections/postage}
+\input{sections/verification}
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

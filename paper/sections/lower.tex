@@ -1,0 +1,78 @@
+\section{Measure compactness and the finite-width lower bound}
+\label{sec:lower}
+
+\begin{lemma}\label{lem:attain}
+For $w,v>0$, a feasible pair attains the infimum $T(w,v)$, and
+$0\le T(w,v)\le3w+v$.
+\end{lemma}
+\begin{proof}
+Let $L$ be uniform measure on $[0,1]$ and put $e=\delta_0+\delta_1$.
+Since $e*L=\Lambda$, the pair $(e+L,L)$ is feasible. Restrict the
+minimization to pairs of cost at most $3w+v$. Since the weights are
+positive, this bounds each mass. On the compact interval $[0,1]$,
+the nonnegative measures of mass at most a fixed constant form a
+weakly compact set by weak-star compactness and the Riesz
+representation theorem. The product measures converge weakly whenever
+their factors do, since finite sums of functions of the form
+$p(x)q(y)$ with continuous factors are uniformly dense in the
+continuous functions on the square. Testing against $g(x+y)$ for
+continuous $g\ge0$ therefore passes both convolution inequalities
+\eqref{eq:constraints} to the limit. By regularity, these tests
+characterize measure domination. Total mass is continuous by the
+constant test function, so the cost attains its minimum on the closed
+feasible sublevel.
+\end{proof}
+
+We next make the cost of diagonal representations explicit. This will
+give the lower bound without any regularity assumption on a limiting
+density.
+\begin{lemma}\label{lem:finite-lower}
+If $B,C$ are complete at half-width $n$, then
+\[
+ T(w,v)\le \frac{w|B|+v|C|}{\sqrt{n+1}}+
+             4(w+v)\sqrt{\frac{|B|+4}{n+1}} .
+\]
+\end{lemma}
+\begin{proof}
+Put $h=1/(n+1)$ and let $U_h$ be uniform probability on $[0,h]$.
+For $X=B,C$ write
+$\alpha_X=\sqrt h\sum_{x\in X}\delta_{hx}*U_h$.
+The mass of $\alpha_X$ is $|X|\sqrt h$ and it is supported on $[0,1]$.
+Write $D=h\sum_{s=0}^{2n}\delta_{hs}$. Completeness gives
+$\alpha_B*\alpha_C\ge D*U_h*U_h$. In the self-sum, each off-diagonal
+representation gives two ordered pairs. A sum with only a diagonal
+representation needs one extra copy. Thus, with
+$\gamma=h\sum_{b\in B}\delta_{2hb}*U_h*U_h$,
+\[
+        \alpha_B*\alpha_B+\gamma\ge2D*U_h*U_h .
+\]
+The measure $D*U_h$ has density one on $[0,(2n+1)h]=[0,2-h]$.
+Convolving once more gives density one on $[h,2-h]$ up to endpoints.
+Let $E$ be Lebesgue measure on $[0,h]\cup[2-h,2]$. Both deficits are
+bounded by $\sigma=\gamma+2E$, of mass at most $h(|B|+4)$, supported
+on $[0,2]$.
+
+To repair both rows simultaneously, put $e=\delta_0+\delta_1$
+and fold $\sigma$ at one. Keep its
+restriction to $[0,1]$ and translate its restriction to $(1,2]$ by
+$-1$. Denote the sum of the two resulting measures by $\beta$.
+Then $e*\beta\ge\sigma$ and
+$|\beta|=|\sigma|$. For $a=\sqrt{h(|B|+4)}$ set
+$\theta=ae+a^{-1}\beta$. The expansion of $\theta*\theta$ contains
+$e*\beta$, so $\theta*\theta\ge\sigma$. Adding $\theta$ to each
+measure preserves support in $[0,1]$ and repairs both convolution
+inequalities. The increase in weighted mass is at most
+$3a(w+v)$, which gives the stated bound with $4a$. Even if the atom at
+one is included in both folded pieces, $|\beta|\le2|\sigma|$ gives
+$|\theta|\le4a$.
+\end{proof}
+
+\begin{corollary}\label{cor:lower}
+$\liminf_{n\to\infty} F_{w,v}(n)/\sqrt n\ge T(w,v)$.
+\end{corollary}
+\begin{proof}
+For $n\ge1$ such that $F_{w,v}(n)/\sqrt n<T(w,v)$, take a minimizing
+pair. Then $|B|\le T(w,v)\sqrt n/w$, and the second term in
+Lemma~\ref{lem:finite-lower} tends to zero uniformly over these
+widths. The other widths already satisfy the desired inequality.
+\end{proof}

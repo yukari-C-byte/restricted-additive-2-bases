@@ -1,0 +1,51 @@
+{
+  "terminal": "Postage.pi_eight",
+  "lean_commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "dependency_heads": {
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "core_object_count": 106,
+  "core_receipt_sha256": "54386081bca3a5475abdb1b395719726fe514449060e64b2cd3d54a3a402a3c4",
+  "extension_modules_rebuilt": 9,
+  "extension_modules_reused": 0,
+  "printed_extension_declarations": 16,
+  "terminal_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "overlay_check": {
+    "baseline_objects_matched": 2195,
+    "total_mathlib_objects": 2377
+  },
+  "sources": {
+    "FixedCardinality": "550d8bd30e116e3069f02ea2ca2e7aa0817d03da26dc02130a96d8d16358562a",
+    "RangeMeaning": "6c7f34fc553a8412697b86f88dfaf0a01ecc31bbeca3910db52d3b9c3633cc65",
+    "RangeLimit": "539f1374a15c19c78d7d5516cd4a6132478b6ec70f6a73d8307b8905b029304e",
+    "BetaKernel": "54468fa73244f90e0d99cd1650499b1a6067be999c33a78e83f51439fefca5d4",
+    "EndpointProfile": "ae6a15d6fdbcb07adfe6e913a06307c209c820810b9c65464c5861ea51cbd9ba",
+    "DensityConvolution": "553fe7724cb3376a66c5216bf423067653da23f1060158e5c97d829fa45b56a7",
+    "ProfileBridge": "71580379698764957a0757aee8a4b8f7d0f56a3db0d5ef9ed1bb096f8fe7e032",
+    "HalfPair": "730a65d0f462d13837ffe16ccb73b09f7df70a3c58c62eff867eab50fe6ca312",
+    "PiEight": "c13a5e4732ef3f3b217b6690a58a03e8e0cb04a689dc8424d13a2d871c0148cd",
+    "PostalStatement": "ebd606114567ac8a1f17a2ed1e5da7f5eb44c6947bcec120453a2ed74f53343b"
+  },
+  "performed_at": "2026-11-30T22:03:43+08:00",
+  "trust": "pinned compiler and official Mathlib binary cache, with independently rebuilt project objects",
+  "input_core_modules_built_from_source": 106,
+  "supplemental_mathlib_objects_checked": 182,
+  "distinct_mathlib_keys_for_extension_imports": 2439,
+  "core_validation_baseline": "receipt-409 / replay-04",
+  "endpoint_probe": "Real.pi / 8 ≤ liminf (fun k : ℕ => (Postage.range k : ℝ) / (k : ℝ) ^ 2) atTop",
+  "cpu_seconds_including_endpoint_probe": 98.546875,
+  "peak_working_set_bytes": 1843806208,
+  "extension_module_receipt_sha256": "fc0dfcd97574c57765e38e7e90adea020615e213869ec9a29fee2ac80aac6fde"
+}

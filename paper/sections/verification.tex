@@ -1,0 +1,35 @@
+\section*{Formal verification}
+
+The variational principle (Theorem~\ref{thm:main}), the two height
+asymptotics (Corollary~\ref{cor:heights}) and the postage range bound
+(Corollary~\ref{cor:postage}) have proofs checked by the Lean kernel.
+The companion formalization also treats the phase law
+(Theorem~\ref{thm:phase-law}) and the matching construction
+(Theorem~\ref{thm:discount}). The effective approximation in
+Theorem~\ref{thm:grid} and the algorithm in Section~\ref{sec:evaluation}
+have been reviewed on paper and have no full Lean formalization.
+The companion verification guide records the evidence for each numbered
+result, including cases where the paper and Lean use different proofs.
+
+\section*{Research contributions and limitations}
+
+AI systems led the mathematical research and developed the formal proofs
+under human supervision at Discovery Lab. GPT Astra is the project's
+research attribution for this work. Separate AI reviewers within the
+project examined the paper arguments and the mathematical meaning of the
+principal formal statements. The work has yet to undergo formal peer
+review by human mathematicians. Discovery Lab is independent of OpenAI.
+
+Kernel checking establishes a formal statement relative to its
+definitions and proof dependencies. Errors may remain in the choice
+of definitions, in the correspondence with the mathematical prose,
+in the interpretation of dependencies, or in the verification tools.
+The project maintainers have limited expertise in this area and cannot
+independently guarantee the correctness or originality of all results.
+
+We strongly encourage readers to check the results independently before
+citing, extending, applying, or relying on them. Discovery Lab welcomes
+mathematical objections, counterexamples, independent checks, and
+corrections through the feedback channel in the companion guide.
+
+\smallskip\noindent\emph{We hope that this work will be useful to anyone interested in mathematics.}

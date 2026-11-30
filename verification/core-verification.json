@@ -1,0 +1,67 @@
+{
+  "performed_at": "2026-11-30T22:08:13+08:00",
+  "scope": "frozen core, MC16.5 and phase endpoints",
+  "baseline": "receipt-409 / replay-04",
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lean_commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "project_lock_sha256": "5840de18655292671d0e55236f38cf499710381fcb1bc1ac5e001fd588f444fd",
+  "verified_external_git_heads": {
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b"
+  },
+  "dependency_evidence": {
+    "cache_archives_checked": 2429,
+    "restored_cache_objects_identical": 2429,
+    "external_objects_recompiled_from_source_and_identical": 4,
+    "direct_mathlib_imports": 65,
+    "distinct_required_library_cache_keys": 2413,
+    "required_keys_with_verified_official_objects": 2413
+  },
+  "modules_compiled_from_source": 106,
+  "reused_project_objects": 0,
+  "matching_historical_project_object_hashes": 106,
+  "declarations_audited": 325,
+  "terminal_module_import_count": 104,
+  "reached_project_constants": 1458,
+  "reached_project_modules": 101,
+  "graph_rows": 88981,
+  "graph_sha256": "48cceb13db9b5f4b031b44fb6f28c9e4c748b33cfa71473a767cabdde3ce054e",
+  "module_audit_sha256": "bb61807cb48510c3806a427457991867750ae2dab105e7d64d6b124356aa8fec",
+  "axiom_reports": {
+    "RO0001.Matching.mc16_5": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ROCore.PhaseTable.universal_oriented_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ROCore.PhaseTable.universal_phase": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ROCore.m16_08": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ROCore.m16_09": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "module_cpu_seconds": 1208.0625,
+  "maximum_module_working_set_bytes": 1725145088,
+  "within_run": "project objects and logs generated in a fresh object directory; compiler distribution and external library caches trusted"
+}

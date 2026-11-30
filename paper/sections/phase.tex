@@ -1,0 +1,87 @@
+\section{A phase law with almost all pairs available}\label{sec:phase}
+
+Write $G=\mathbb Z/M\mathbb Z$. A phase law consists of a probability
+distribution on $G$, a simple graph on $G$, and one independent set
+$S_t$ of that graph for each $t\in G$. Write $x\sim y$ for adjacency.
+For independent draws $X,Y$ from the given distribution we count the event
+\[
+ X+Y=t,\qquad X\sim Y,\qquad \{X,Y\}\cap S_t\ne\varnothing .
+\]
+Call $M$ times this probability the \emph{density} at $t$. The factor
+$M$ normalizes by the mass of one residue under the uniform law.
+In the integer construction, membership in $S_t$ will determine which
+ends of candidate pairs receive a short digit set.
+
+\begin{theorem}[Universal phase law]\label{thm:phase-law}
+For every $\varepsilon>0$ there is a phase law on a finite cyclic group for
+which the density above is at least $1-\varepsilon$ at every $t$.
+Counting only pairs directed from $S_t$ to its complement gives a density
+of at least $(1-\varepsilon)/2$.
+\end{theorem}
+
+\begin{proof}
+Choose an odd prime $N\ne3$ and $0<\eta<1$ such that
+$(1-1/N)(1-\eta)^2\ge1-\varepsilon$. In $\mathbb Z/N\mathbb Z$ give
+each residue weight $1/N$. For each sum $b$, the off-diagonal pairs
+$\{i,b-i\}$ form a matching. Designate one end of each edge as short.
+For each unordered pair of edges in each matching introduce a separate
+block. In that block name the edges $(1,2),(3,4)$ with short ends $1,3$.
+These names refer to the four base residues in that block alone. If
+there are $F$ blocks, choose $k$ with $F(3/5)^k\le\eta$.
+
+Each block uses $k$ cyclic coordinates. In such a coordinate use the
+Singer difference set $D$ of size $q+1$ in a cyclic group of order
+$Q=q^2+q+1$, where $q$ is a power of $3$ \cite{singer1938}. Indeed
+$\mathbb F_{q^3}^{\times}/\mathbb F_q^{\times}$ acts regularly on the
+one-dimensional $\mathbb F_q$-subspaces of $\mathbb F_{q^3}$. Take the
+lines in a fixed two-dimensional subspace. A nonidentity group element
+sends this plane to a distinct plane, since a nonscalar generates the
+degree-three extension and cannot stabilize a proper nonzero subspace.
+The two planes intersect in one line. In additive group notation this
+says every nonzero difference has exactly one ordered representation
+from $D$; zero has $q+1$. Also $|D+D|\le(q+1)(q+2)/2$.
+All the moduli, including $N$, can be chosen pairwise coprime. Given
+their product $P$ so far, take $q=3^a$ with $a$ a sufficiently large
+multiple of $\varphi(P)$. Then $Q\equiv3\bmod P$ and $3\nmid Q$.
+The full product $G$ is cyclic.
+
+Given the base residue, sample all additional coordinates independently.
+In each coordinate of a block, using its local labels, give residue $2$ the uniform
+law on $D$, residue $4$ the uniform law on $-D$, and all other residues
+the uniform law on the whole coordinate group. This defines a law on
+$G$. Initially join any two vertices with different base residues.
+In each block delete the edges with base ends $1,3$ for which the
+coordinate of end $1$ minus that of end $3$ belongs to $-(D+D)$ in
+every one of its $k$ coordinates. This defines a single graph for all targets.
+
+Fix an ordered pair of distinct base residues and fix the sum in all
+private coordinates. Before deletion, the sum density in a coordinate
+is $1$ when either end is uniform on the whole coordinate group, and at least $Q/(q+1)^2$ in the
+remaining case by the difference property. The product is at least
+$1-\eta$ by taking the finitely many $q$ sufficiently large. This also
+ensures $|D+D|/Q\le3/5$. Conditioning on the private sum preserves
+independence between coordinates. In a block which could delete this
+base pair both ends are uniform; given their sum $v$ the difference is
+$2x-v$ with $x$ uniform. Since $Q$ is odd this difference is uniform.
+The conditional probability of any deletion is at most $F(3/5)^k$.
+Thus the surviving density for the prescribed base pair and private
+sum is at least $(1-\eta)^2$.
+
+For the full target $(b,u)$ let $S_{(b,u)}$ consist of the refinements
+of short ends in the matching at $b$ that pass the following test.
+In every block involving
+their edge, and in every coordinate of that block, require the short
+coordinate to lie in the prescribed sum coordinate minus the support
+of the long end of that edge. Use only blocks belonging to the matching
+at $b$. The resulting set is independent. Two refinements of the same
+short base end were never joined. For two distinct short ends, their
+common block forces the coordinates of ends $1$ and $3$ to belong to
+$u_j-D$ and $u_j+D$, respectively; the connecting edge was deleted.
+Every actual surviving representation of the target using a base
+matching edge has its short end in this set. There are $N-1$ ordered
+off-diagonal choices at the base sum, each of probability $N^{-2}$.
+Multiplication by $N$ at the base gives the claimed density. Since
+$S_{(b,u)}$ is independent, each counted edge has exactly one end in it.
+Interchanging $X$ and $Y$ preserves their joint law, so each of the
+two orientations contributes half the density.
+\end{proof}

@@ -1,0 +1,11 @@
+name = "ro_postage"
+version = "0.1.0"
+defaultTargets = ["PiEight"]
+
+[[require]]
+name = "ro_core"
+path = "../../lean"
+
+[[lean_lib]]
+name = "PiEight"
+roots = ["FixedCardinality", "RangeMeaning", "RangeLimit", "HalfPair", "DensityConvolution", "BetaKernel", "EndpointProfile", "ProfileBridge", "PiEight"]

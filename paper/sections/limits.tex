@@ -1,0 +1,16 @@
+\section{The variational limit and the two heights}\label{sec:limit}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The recovery assertion is Theorem~\ref{thm:row-recovery}. Fix $w,v>0$
+and take a minimizing feasible pair as supplied by Lemma~\ref{lem:attain}.
+For each $\varepsilon>0$, recovery bounds both row sizes for the same
+pair at every sufficiently large $n$. Its normalized weighted cost is
+at most $T(w,v)+(w+v)\varepsilon$, and the same bound holds for
+$F_{w,v}(n)/\sqrt n$. Taking the upper limit and then letting
+$\varepsilon$ decrease to zero gives the upper bound $T(w,v)$.
+Corollary~\ref{cor:lower} gives the lower bound.
+\end{proof}
+\begin{proof}[Proof of Corollary~\ref{cor:heights}]
+Apply the limit to $(w,v)=(2,1)$ and $(2,2)$ and substitute the
+identities in Proposition~\ref{prop:heights}. Subtracting the limit
+and multiplying by $\sqrt n$ gives the indicated remainders.
+\end{proof}

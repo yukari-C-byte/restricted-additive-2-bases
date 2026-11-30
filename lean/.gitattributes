@@ -1,0 +1,5 @@
+# Keep the byte-level identity of the certified sources and lock.
+*.lean -text
+lake-manifest.json -text
+lakefile.toml -text
+lean-toolchain -text

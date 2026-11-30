@@ -1,0 +1,58 @@
+\section{The one-dimensional postage range}\label{sec:postage}
+
+For \(k\ge1\), let \(R(k)\) be the largest integer \(r\ge0\) for which
+there is a set \(A\) of exactly \(k\) nonnegative integers with
+\(I_r\subseteq A+A\). The two summands may coincide. Covering zero
+forces \(0\in A\), and zero counts toward \(k\). The set
+\(I_{k-1}\) covers zero, and \(k\) elements give at most \(k(k+1)/2\)
+distinct sums, so the maximum exists. These are the conventions for
+the ordinary range in Kohonen~\cite{kohonen2017}.
+
+\begin{corollary}\label{cor:postage}
+For the ordinary range of an additive \(2\)-basis,
+\[
+                \liminf_{k\to\infty}\frac{R(k)}{k^2}\ \ge\ \frac{\pi}{8}.
+\]
+\end{corollary}
+
+\begin{proof}
+Put \(c=\sqrt{2/\pi}\). On \(0<x<1\) set
+\(f(x)=c/\sqrt{\min(x,1-x)}\), and put \(f=0\) elsewhere. The
+nonnegative measure \(d\mu=f\,dx\) is supported on \([0,1]\), with
+\[
+              a:=|\mu|=2c\int_0^{1/2}x^{-1/2}\,dx=4/\sqrt{\pi}.
+\]
+Tonelli's theorem and translation invariance give the density of
+\(\mu*\mu\) as \(h(s)=\int_{\mathbb R} f(x)f(s-x)\,dx\). For \(0<s<1\),
+the integrand on \(0<x<s\) is at least \(c^2/\sqrt{x(s-x)}\).
+The substitution \(x=s\sin^2 t\) in the improper integral gives
+\[
+              h(s)\ \ge\ c^2\int_0^s \frac{dx}{\sqrt{x(s-x)}}
+                   =c^2\pi=2.
+\]
+The identity \(f(1-x)=f(x)\) gives \(h(2-s)=h(s)\) by a change of
+variable. The exceptional points \(0,1,2\) have Lebesgue measure zero,
+so \(\mu*\mu\ge2\Lambda\) as measures. Taking \(\nu=\mu/2\) gives the
+mixed inequality in \eqref{eq:constraints}.
+
+Fix \(e>0\). For every sufficiently large integer \(k\), set
+\(n=\lfloor(k/(a+e))^2\rfloor\). By Theorem~\ref{thm:main} the
+outer row of a complete pair at this width satisfies
+\(|B|\le(a+e)\sqrt n\le k\). Also \(k\le n+1\) eventually. Pad \(B\)
+inside \(I_n\) to a set \(A\) of exactly \(k\) integers. Then
+\(I_{2n}=B+B\subseteq A+A\subseteq I_{2n}\), giving \(R(k)\ge2n\).
+Consequently
+\[
+       \liminf_{k\to\infty} R(k)/k^2 \ \ge\ 2/(a+e)^2
+\]
+since the error due to the floor is at most \(2/k^2\). Letting \(e\)
+decrease to zero gives the result. If only positive denominations are
+counted, adjoining zero shifts the cardinality by one and gives the
+same asymptotic coefficient for sums of at most two stamps.
+\end{proof}
+
+For every sufficiently large cardinality the proof produces a basis
+inside \(I_n\) with full range \(2n\). Kohonen's construction gives
+the lower bound \(85/294\) for the same lower limit
+\cite[eq.~(1)]{kohonen2017}. The existence of a limit and its
+possible value are separate questions.

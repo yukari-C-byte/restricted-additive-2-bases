@@ -1,0 +1,15 @@
+{
+  "PiEight/BetaKernel.lean": "54468fa73244f90e0d99cd1650499b1a6067be999c33a78e83f51439fefca5d4",
+  "PiEight/DensityConvolution.lean": "553fe7724cb3376a66c5216bf423067653da23f1060158e5c97d829fa45b56a7",
+  "PiEight/EndpointProfile.lean": "ae6a15d6fdbcb07adfe6e913a06307c209c820810b9c65464c5861ea51cbd9ba",
+  "PiEight/FixedCardinality.lean": "550d8bd30e116e3069f02ea2ca2e7aa0817d03da26dc02130a96d8d16358562a",
+  "PiEight/HalfPair.lean": "730a65d0f462d13837ffe16ccb73b09f7df70a3c58c62eff867eab50fe6ca312",
+  "PiEight/PiEight.lean": "c13a5e4732ef3f3b217b6690a58a03e8e0cb04a689dc8424d13a2d871c0148cd",
+  "PiEight/ProfileBridge.lean": "71580379698764957a0757aee8a4b8f7d0f56a3db0d5ef9ed1bb096f8fe7e032",
+  "PiEight/RangeLimit.lean": "539f1374a15c19c78d7d5516cd4a6132478b6ec70f6a73d8307b8905b029304e",
+  "PiEight/RangeMeaning.lean": "6c7f34fc553a8412697b86f88dfaf0a01ecc31bbeca3910db52d3b9c3633cc65",
+  "PiEight/lake-manifest.json": "cfae6b623a3df02c9e4ba215e763f27e3c98849b737fea5e07b9c666053b403d",
+  "PiEight/lakefile.toml": "6bd24479e22c0d5c07122904e668a28c7a8f3feb7f0200ce9e3072d77a9d58c4",
+  "PiEight/lean-toolchain": "55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea",
+  "PostalStatement.lean": "ebd606114567ac8a1f17a2ed1e5da7f5eb44c6947bcec120453a2ed74f53343b"
+}

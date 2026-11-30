@@ -1,0 +1,429 @@
+\section{Recovery in the integer aperture}\label{sec:recovery}
+
+\begin{theorem}[Full-width row recovery]\label{thm:row-recovery}
+Suppose that $\mu,\nu$ are nonnegative finite measures supported in
+$[0,1]$, and that $\mu*\mu\ge 2\Lambda$ and $\mu*\nu\ge\Lambda$,
+where $\Lambda$ is Lebesgue measure on $[0,2]$. For every
+$\varepsilon>0$ and every sufficiently large integer $n$ there are
+$B,C\subseteq I_n=\{0,\ldots,n\}$ with
+\[
+ B+B=B+C=I_{2n},\qquad
+ |B|\le (|\mu|+\varepsilon)\sqrt n,\qquad
+ |C|\le (|\nu|+\varepsilon)\sqrt n .
+\]
+\end{theorem}
+
+The proof uses two enlargements. In the first, we sample points in
+the two rows using the phase law of Theorem~\ref{thm:phase-law}.
+We use the digits on a private plane of Lemma~\ref{lem:private-slots}
+to choose a slot. Within that slot the top carry determines which
+candidate pair to use.
+The second enlargement turns the remaining gaps into arithmetic
+progressions. We prove the estimate for this second step first, in
+Lemma~\ref{lem:second-lift}, so that we know how many gaps the sample
+can tolerate. The use of products and compatible carries is directly
+inspired by the sparse ruler construction \cite[Section 3]{anonymous2026}.
+
+\subsection{Digits, synchronized carries, and the second enlargement}
+
+\begin{lemma}\label{lem:digit-fibres}
+For a fixed number $k$ of long types there is a constant $D$ such that
+for every sufficiently large integer $p\equiv1\pmod D$ one can choose
+long sets $F_1,\ldots,F_k$ and a short interval $J_0$ in $I_{p^2-1}$,
+all of size $p+D$. The sum of two distinct long types covers
+$\mathbb Z/p^2\mathbb Z$. Each long type plus $J_0$ contains
+$I_{p^2-1}$ in the integers.
+\end{lemma}
+
+\begin{proof}
+Take $D=(k+1)!$, $a_i=iD^{-1}\pmod p$. Brackets $[x]_p$ denote least
+nonnegative residues. The main points of $F_i$ are
+$x+p[a_i x]_p$, $0\le x<p$; for $p-D\le x<p$ add
+$x+p[a_ix-1]_p$. For target $r+pt$, $0\le r,t<p$, and $i>j$, solve
+$(a_i-a_j)x+a_jr=t\bmod p$. The coefficient is a unit with inverse
+$d=D/(i-j)\bmod p$. If the solution $x_0\le r$ the main points at
+$x_0,[r-x_0]_p$ work. Otherwise try $x_1=[x_0-d]_p$. If $x_1>r$ the
+carry cancels the unit decrease in the high digit. In the remaining case
+$x_1\le r<x_0$, so $x_0-r\le d$ and the second low digit
+$[r-x_0]_p\ge p-D$ permits the extra high-digit correction.
+For the integer assertion use $J_0=I_{p+D-1}$. The main points of
+$F_i$ in order of high digit are $py+[(D/i)y]_p$, $0\le y<p$.
+The first is zero, the last is at least $p^2-p$, and the consecutive
+gaps are at most $p+D$. Translating $J_0$ by them covers the interval.
+\end{proof}
+
+\begin{lemma}[Carry synchronization]\label{lem:buffers}
+Fix a finite number of long types, a modulus $M$, and $\xi>0$. There
+are arbitrarily large periods $P$ coprime to $M$, digit sets
+$D_i,D_*\subset I_{P-1}$ for the long types and the short type, and
+a set of at most $\xi P$ bad digits. Each digit set has size at most
+$(1+\xi)\sqrt P$. For each good digit $v$ and each pair of distinct
+long types, or one long and one short type, there is a common output carry
+$c\in\{0,1\}$ for which
+\[
+             v-e+Pc\in D_i+D_j\qquad(e=0,1).
+\]
+For a pair containing the short type one may take $c=0$.
+\end{lemma}
+
+\begin{proof}
+Take $b=p^2$ in Lemma~\ref{lem:digit-fibres}, with $p\equiv1\bmod DM$.
+In a digit position dedicated to types $i,j$, translate their cyclic
+sets by $z,-z$ for uniform $z\bmod b$. For each $3b/4\le r<b$ fix
+a modular representation of $r$ and one of $r-1$. After translation,
+the representatives of a target $u$ have integer sum $u$ with probability
+$(u+1)/b$, by following the uniform first summand. The probability
+that both sums are the low representatives is at least
+$(r+1)/b+r/b-1$. Some translation therefore works for both inputs on
+at least $b/32$ digits for large $p$. The other long types may be left
+in place. In each position adjoin $0,b-1$ to the long sets. Their
+maximum circular gap was at most $p+D$ by the preceding proof, and
+remains so under cyclic translation. With these extra endpoints each
+still gives all of $I_{b-1}$ with the short set $J_0$.
+
+Use $a$ positions in base $b$, giving each distinct long pair at least
+$s$ dedicated positions. Take the Cartesian product of the appropriate
+digit sets for each type, with $P=b^a$. For a long pair, process digits
+from low to high. Any input carry permits an output by modular coverage.
+At a successful dedicated digit both inputs permit output zero; from
+then on make equal choices for equal inputs. The proportion without
+such a digit is at most $(31/32)^s$ for this pair. For a short--long
+pair, each digit has an exact integer representation, so the whole
+interval $I_{P-1}$ is represented. Discard zero to allow both $v$ and
+$v-1$. A finite union bound, first taking $s$ large, gives the stated
+bad proportion. With $a$ fixed and then $p$ large the size bound follows
+from $(p+D+2)^a/p^a\to1$.
+\end{proof}
+
+A coloured seed at half-width $h$ consists of outer points with colours
+and a middle row, all in $I_h$. We count labelled incidences if several
+colours occur at a point. For an integer step $\ell\ge1$ count as a self
+failure each $s\in I_{2h}$ for which $s,s-\ell$ have no common
+unordered pair of distinct outer colours realizing both exact sums.
+Count as a mixed failure each missing mixed sum. Addresses outside the
+aperture have no representations.
+
+\begin{lemma}[Extending a finite seed to all widths]\label{lem:second-lift}
+Let a seed have row counts $b,c$, failure counts $g_1,g_2$, and put
+$G=\max(g_1,g_2)+3\ell$, $R=\lfloor\sqrt G\rfloor+1$.
+For every $\gamma>0$ and all sufficiently large $n$, a single complete
+row pair has normalized row counts at most
+\[
+      (b+3R)/\sqrt{h+\ell}+\gamma,\qquad
+      (c+R)/\sqrt{h+\ell}+\gamma .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose digits from Lemma~\ref{lem:digit-fibres} with $p\equiv1\bmod D\ell$.
+Put $Q=p^2$, $n_p=Qh+\ell(Q-1)$. Replace an outer incidence at $x$ of
+colour $i$ by $Qx+\ell F_i$ and a middle point by $Qx+\ell J_0$.
+Each target has a unique expression $Qs+\ell r$ with $0\le r<Q$,
+since $(Q,\ell)=1$. For a nonfailed outer $s$, a common colour pair has
+a digit sum equal to $r$ or $r+Q$. In the former case use the old
+sum $s$, in the latter $s-\ell$. A nonfailed mixed address uses the
+integer digit sum $r$ and its old sum $s$. The outlying coarse addresses
+satisfy $-\ell<s\le2h+2\ell$, so at most $3\ell$ per layer are added
+to the failures. Each exceptional coarse address contributes one
+progression of at most $Q$ terms with spacing $\ell$.
+
+Split each progression at $n_p$ and reflect its upper portion by $x\mapsto2n_p-x$.
+In either layer the resulting list in $I_{n_p}$ has at most $2G$
+pieces and $GQ$ terms. For $L=pR$ put the points
+$\ell j$ ($0\le j<L$, $\ell j\le n_p$) and their reflections
+$n_p-\ell j$ into the outer row. Split each listed piece into consecutive
+groups of at most $L$ terms. For a group with first term $x$, place
+$x$ in the row corresponding to its layer if the group came from a lower
+portion, and place $n_p-x$ there if it came from an upper portion.
+Each original term is now represented by a group head and a shared
+remainder, or by their two reflections. At most $GQ/L+2G\le pR+2G$
+heads suffice per layer. Together with the initial $b(p+D),c(p+D)$
+points, these are the claimed coefficients after division by
+$\sqrt{n_p}\sim p\sqrt{h+\ell}$.
+
+Consecutive admissible $p$ differ by a fixed constant. The gaps between
+$n_p$ are therefore $O_{h,\ell,k}(\sqrt{n_p})$. For an intermediate
+width add at $n_p$ a translated complete row pair of residual half-width
+$d=n-n_p$; its sum interval starts at $2n_p$. At cost $O(\sqrt d+1)$
+per row one may use the same set in both rows: take residues
+$0,\ldots,\lceil\sqrt d\rceil-1$ in $I_d$, the multiples of
+$\lceil\sqrt d\rceil$ there, and their reflections in $d/2$. Division
+with remainder covers $I_d$ and reflection covers the upper half.
+Use $\{0\}$ at $d=0$. This extra cost is $O(n^{1/4}+1)$ for the
+fixed seed, proving the joint bound for every sufficiently large $n$.
+\end{proof}
+
+\subsection{Obtaining compatible matchings from the two measures}
+
+Fix a small multiplicative slack $e>0$, and choose $\eta>0$ so that
+$(1+e)^2(1-\eta)>1$. Apply Theorem~\ref{thm:phase-law} with error
+$\eta$. Denote the phase probabilities by $w_r$. At each target $t$ we
+use the oriented pairs $(r,t-r)$ joined by an edge and directed from
+$S_t$ to its complement. Their weights satisfy
+\[
+           M\sum_{\mathrm{oriented}\ (r,r')}w_rw_{r'}
+                    \ge(1-\eta)/2 .
+\]
+Fix also a desired failure proportion $\beta>0$. We construct a finite
+sample at some half-width $H$ and use long blocks in residue classes
+modulo $M$. Both $H$ and the block length may be made arbitrarily large
+subject to the choices below.
+
+\paragraph{Uniform lower bounds after quantization.}
+Push $\mu,\nu$ forward under $x\mapsto\lfloor mx\rfloor$, obtaining
+$H_\mu,H_\nu$ on $I_m$. If $(A+1)/m\le x+y<(B+1)/m$ then the sum
+of the floors belongs to $[A,B]$. Thus on such a window whose real
+interval lies in $[0,2]$ the convolution mass is at least $d(B-A)/m$,
+where $d=2$ for the self layer and $d=1$ for the mixed layer.
+Fix a small $\delta>0$. Let $U$ be the uniform probability on $\{0,\ldots,k-1\}$,
+$k=\lfloor\delta m\rfloor\ge2$, and set $P_\mu=H_\mu*U$,
+$P_\nu=H_\nu*U$. For either discrete convolution
+$\sigma=H_\mu*H_\mu$ or $\sigma=H_\mu*H_\nu$, one averaging gives
+$(\sigma*U)(b)=\sigma([b-k+1,b])/k$.
+For $k-2\le b\le2m-1$ this is at least $d(1-1/k)/m$.
+A second averaging yields
+\[
+ (P_\mu*P_\nu)(a)\ge (1-1/k)/m,\qquad
+ (P_\mu*P_\mu)(a)\ge 2(1-1/k)/m \quad (2k-3\le a\le2m-1).
+\]
+Each smoothed row has its original mass, support in $I_{m+k-1}$,
+and individual atoms bounded by its mass divided by $k$.
+This argument applies to atomic input measures at both endpoints.
+
+\paragraph{A single draw for the two row budgets.}
+Choose a prime $q\nmid M$, to be taken large before $m$. At each
+$x=Mu+r$, $0\le r<M$, independently select the point in the outer
+row and in the middle row with respective probabilities
+\[
+ L w_rP_\mu(u),\qquad L P_\nu(u)/M,\qquad L=(1+e)q\sqrt{Mm}.
+\]
+We call a selected point together with its row an \emph{entity}.
+The trials at different points are independent and the half-width is
+$H=M(m+k)-1$. With $\delta>0$ fixed, the probabilities are
+$O_{e,\delta,M,q,\mu,\nu}(m^{-1/2})$, hence at most one for large $m$.
+Each outer entity has public colour $r$. The expected row counts are
+$L|\mu|,L|\nu|$ with variances bounded by those expectations.
+Consequently, except for an event of probability tending to zero, their
+realized counts $b_0,c_0$ satisfy simultaneously
+\begin{equation}\label{eq:sampled-rows}
+ b_0/(q\sqrt H)\le(1+e)|\mu|+e,\qquad
+ c_0/(q\sqrt H)\le(1+e)|\nu|+e .
+\end{equation}
+
+At a target sum $s=Ma+t$, with $0\le t<M$, a residue pair $r,r'$ with
+$r+r'\equiv t$ uses the coarse convolution evaluated at
+$a-(r+r'-t)/M$. The shift is zero or one. On
+$2k-2\le a\le 2m-1$ both possibilities satisfy the lower bounds above.
+The expected count for an oriented outer type is at least
+$2(1+e)^2q^2 M w_rw_{r'}(1-1/k)$. For the mixed type with outer
+residue $r$ the corresponding bound is $(1+e)^2q^2 w_r(1-1/k)$.
+The oriented outer pairs count each unordered edge once; their two
+residues differ. Mixed entities always have different row identifiers.
+Consequently each fixed type and fixed address counts a sum of independent
+indicators: after its first entity is specified the second is uniquely
+determined, and distinct candidate edges for that type use disjoint
+entities. The variance is at most the mean.
+
+The sums of the type bounds exceed $(1+c_e)q^2$ on both layers
+for some $c_e>0$ and large $m$. Partition the $q^2+1$ slots according
+to these lower bounds, normalized to sum one within the layer and target
+residue. Round down and distribute the deficit among positive types.
+The normalized proportions are independent of $q,m$ and there are
+finitely many. Each positive type receives $\gg q^2$ slots and, for
+large $q,m$, its quota is at most $(1-c'_e)$ times its mean for some
+$c'_e>0$. By Chebyshev's inequality the probability of a shortage per
+type per address is $O(q^{-2})$ uniformly in the interior, with a
+constant depending on the phase table and the slack.
+
+\paragraph{Assigning the same slot at consecutive addresses.}
+In each residue class divide the interior outer addresses into disjoint
+blocks of $J$ successive addresses spaced by $M$. Discard partial blocks.
+For each mixed address it suffices to use a block of one address. For a
+given outer block the probability of any quota shortage is $O_J(q^{-2})$.
+We also require the candidate edges in that block to be mutually
+vertex-disjoint and every cross-sum (one endpoint from each of two
+distinct edges) to be distinct from every block address and every other
+cross-sum, counting unordered endpoint pairs once.
+
+Here is the collision estimate. Two distinct intersecting edges with
+specified sums are determined by their common endpoint, giving $O_J(H)$
+choices, each using three distinct selected sites with probability
+$O(H^{-3/2})$. For disjoint edges with fixed sums $s_i$, write their
+endpoints as $x_i,s_i-x_i$. A cross-sum has a coefficient vector with
+one sign on each of two distinct indices; the indices together with
+their signs determine the two chosen ends. For any equality with a block
+sum, or of two different cross-sums, at least one coefficient of the
+difference is nonzero. Among $d\le4$ involved disjoint edges at most
+$O_J(H^{d-1})$ placements can thus give the equality. They use $2d$
+selected sites and have probability $O(H^{-d})$ each. The number of
+patterns depends only on $J$. All constants in the selection bounds may
+depend on $q$, which is fixed before $H\to\infty$. Hence the probability
+of any collision is $o(1)$ uniformly in the block's location.
+
+Independently discard each outer sum address with probability
+$\alpha\in(0,1)$, using one discard set for the entire construction.
+Reject a block meeting this set. In a clean block with sufficient
+counts choose its quota of candidate edges of each type at each
+address by a deterministic ordering. Put the edges at the first
+address in their slots. Suppose $u$ addresses have been filled.
+Connect an edge at the next address to a slot of its type when all
+four cross-sums with each of the $u$ edges already occupying that
+slot are in the discard set. Condition on the sample, on the block
+addresses being retained and on the discard bits already inspected
+in this block. The $4u$ fresh tests for each edge--slot pair are
+distinct and shared with no other such pair by the collision condition.
+Conditional on this information, the edges of the bipartite graph occur
+independently with probability
+$\alpha^{4u}$. For $d$ slots in a type, Hall's theorem bounds the
+probability of no perfect matching by
+\[
+ \sum_{a=1}^d \binom{d}{a}\binom{d}{a-1}
+             (1-\alpha^{4u})^{a(d-a+1)} .
+\]
+For fixed $u,\alpha$ this tends to zero: for $a\le(d+1)/2$ bound the
+product of binomial coefficients by $d^{2a}$ and use $d-a+1\ge d/2$;
+the other terms are symmetric. Iterating over the finitely many stages
+and types gives success probability tending to one after the quota
+and cleanliness tests. Each type's positive $d$ tends to infinity
+with $q$. For a mixed address simply retain one matching of $q^2+1$
+edges with distinct slots. Distinct mixed edges at a fixed sum are
+automatically disjoint as row-labelled entities.
+
+The expected proportion of unusable addresses, in either layer, is
+bounded by a constant times the sum of the endpoint proportion
+$O(\delta)$, the inter-block boundary proportion $O(1/J+MJ/H)$,
+$J\alpha$, the quota shortage bound, the Hall failure bound and the
+collision bound. Count the first address of each outer block as unusable
+for later comparisons while keeping its edges for the second address.
+These estimates use only the distribution in one block; conditioning
+on success elsewhere would invalidate the independent-bit calculation.
+Choose $\delta$ small, $J$ large, $\alpha$ small, $q$ large and $m$
+large, in that order, so that the expected total unusable count
+is less than $\beta H/4$. By Markov's inequality and
+\eqref{eq:sampled-rows} there exists a single sample and discard set
+with both row bounds and at most $\beta H$ unusable addresses per layer.
+
+\paragraph{Registration in private planes.}
+Use one plane of Lemma~\ref{lem:private-slots} per retained outer block
+and per retained mixed address. Each outer slot holds alternative edges
+of the same colour pair, one per address. A registered outer edge cannot
+have both ends in the same group of any other outer block: it would
+either be an actual edge at an address of that block, or have its sum
+in the discard set as a cross-sum. Both possibilities contradict its
+registration. A mixed block has a single edge per slot and an unassigned
+entity has its own singleton group. A mixed edge cannot occupy one group
+in an outer block since its middle end is a singleton there. These
+observations verify all cross-block hypotheses of the lemma.
+
+\subsection{Resolving a target before choosing its two summands}
+
+Fix this sample. Since $q$ is prime and $K=\mathbb F_{q^2}$, expand
+every $K$-coordinate into two base-$q$ coordinates. The common dual
+label space is $\mathbb F_q^a$, say. Every old entity carries one
+subgroup of size $q^{a/2}/q$, and each private plane is read by four
+prime-field coordinates, disjoint from those of other planes.
+Use the following mixed-radix word, starting at its least significant end:
+\[
+   u_0,\ x_1,\ u_1,\ x_2,\ \ldots,\ x_a,\ u_a .
+\]
+Here $x_j$ is a base-$q$ digit of the entity's label, $u_i$ a base-$P$
+buffer digit, and $T=P(qP)^a$ the full period. The type used at a
+buffer preceding a private digit of an outer block with target residue
+$t$ is short on outer colours in $S_t$ and long on all other entities.
+For a mixed plane it is short on all middle entities and long on all
+outer entities. Other buffers preceding label digits use long types
+throughout. In these internal buffers different long entities have
+different types. On the \emph{top} buffer, all outer entities use their
+public colour as long type and all middle entities use the short type.
+
+Every registered outer edge has distinct long types or one long and one
+short at each buffer: independence of $S_t$ holds in the common graph,
+including edges registered in other blocks. Every mixed edge likewise
+has at most one short end. At the four private digit positions of its
+own block, each candidate has exactly one short end. Choose the common
+period and digit sets by Lemma~\ref{lem:buffers}. The \emph{fibre} of an
+entity is the set of words whose label belongs to its subgroup and whose
+buffer digits lie in the sets prescribed for that entity. Call a residue
+modulo $T$ a \emph{micro-address}. We may arrange,
+for any fixed $\omega>0$ after the sample and $a$ are fixed, that
+\begin{equation}\label{eq:fiber-budget}
+ (T,M)=1,\quad
+ |\text{fibre of any entity}|\le(1+\omega)\sqrt T/q,\quad
+ |\text{bad micro-addresses}| \le \omega T .
+\end{equation}
+Indeed a word is bad if one of its $a+1$ buffer digits is bad. The union
+bound gives proportion at most $(a+1)\xi$, and independent buffer
+choices multiply the subgroup price by at most
+$((1+\xi)\sqrt P)^{a+1}$. Taking $\xi$ small enough gives both bounds.
+The top buffer may be the sole digit if $a=0$; in a retained block the
+private plane ensures $a\ge4$.
+
+For each old entity at $x$ place all its words $u$ at the integer
+positions $Tx+Mu$, retaining its outer colour when appropriate. These
+lie in $I_{h}$ with $h=TH+M(T-1)$. For a physical target write
+$Ts+Mr$, $0\le r<T$, uniquely. Suppose $s$ is usable and $r$ is good.
+For the outer layer the two required coarse addresses $s,s-M$ lie in
+one block. We shall produce representations at the physical target
+and at that target minus $M$ with the same public colour pair.
+
+First use the four requested base-$q$ digits on the private plane to
+read a functional on it. These are the raw digits of $r$: the preceding
+four buffers will have short--long types on every candidate of this
+block and can be required to output zero. Choose a slot whose line this
+functional kills. In that slot the top-buffer pair of types is fixed
+across its alternatives; let $c\in\{0,1\}$ be its prescribed output
+for the top digit of $r$, chosen once for the unordered type pair.
+Take the actual candidate of this slot at $s-Mc$. In the mixed layer
+the top output is zero and we take the candidate at $s$.
+
+Now that the edge is chosen, each of its buffers can prescribe an output
+for its target digit, valid for either possible input. At each nonprivate
+label position request the residue of the target digit minus its
+preceding buffer output modulo $q$; do the same at the private
+positions, where the output is zero. The resulting vector kills the
+chosen line, hence by Lemma~\ref{lem:private-slots} it splits as the
+sum of two actual subgroup labels on this edge. Use their canonical
+digits. Their addition at a base-$q$ position, including the preceding
+carry, now has the right residue and produces an actual carry of zero
+or one. Working from low to high, choose buffer summands that realize
+the prescribed output for the actual input. The elementary digit
+identities telescope: with lowest input $e_0=0$ or $1$, the word
+summands satisfy $u+v+e_0=r+Tc$. In particular the physical sum is
+\[
+       T(s-Mc)+M(r+Tc-e_0)=Ts+Mr-Me_0 .
+\]
+Both inputs use the same edge. The two resulting outer addresses pass
+the step-$M$ test with the same distinct public colours. Only input
+zero is required on the mixed layer. This verifies ordinary integer
+coverage even at a top carry.
+
+\begin{proof}[Proof of Theorem~\ref{thm:row-recovery}]
+The seed has half-width $h$.
+Counting coincident coloured incidences separately when necessary,
+we can bound its two row counts by $(1+\omega)\sqrt T/q$ times
+$b_0,c_0$, respectively. At most $3M$ additional coarse addresses per
+layer fall outside $I_{2H}$, since $-M<s\le2H+2M$. Counting $T$
+micro-addresses per unusable coarse address and the exceptional
+fraction in \eqref{eq:fiber-budget}, we get on either layer
+\[
+ g_i \le T(\beta H+3M)+(2H+1)\omega T .
+\]
+Apply Lemma~\ref{lem:second-lift} with $\ell=M$ to this seed. Since
+$h+M=T(H+M)$, the normalized seed row charges are at most
+$(1+\omega)b_0/(q\sqrt H)$ and $(1+\omega)c_0/(q\sqrt H)$.
+The additional charge, on either row, is at most
+\[
+ 3\sqrt{\frac{\beta H+3M+(2H+1)\omega+3M/T}{H+M}}
+      +\frac{3}{\sqrt{T(H+M)}}+\gamma .
+\]
+To meet a prescribed additive error, first take $e$ small compared with
+$\varepsilon/(1+|\mu|+|\nu|)$, and take $\beta,\omega$ so small
+that the square-root contribution from $\beta+3\omega$ and the
+multiplicative loss from $\omega$ fit inside the remaining tolerance.
+After fixing the phase table and block parameters we may require $H/M$
+as large as necessary. The buffer precision realizing $\omega$ can be
+chosen after the sample has been fixed. Finally choose $\gamma$ small
+and use \eqref{eq:sampled-rows}. This gives both cardinality bounds for
+one complete pair at every width beyond the threshold of that single
+seed, as required.
+\end{proof}

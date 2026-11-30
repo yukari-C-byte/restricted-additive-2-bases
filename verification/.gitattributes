@@ -1,0 +1,5 @@
+PiEight/*.lean -text
+PiEight/lakefile.toml -text
+PiEight/lake-manifest.json -text
+PiEight/lean-toolchain -text
+PostalStatement.lean -text

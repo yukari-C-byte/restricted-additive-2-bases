@@ -1,0 +1,118 @@
+\section{The two-row problem}\label{sec:model}
+
+How small can a set of lattice points be if its pairwise sums must
+fill a given rectangle exactly? For rectangles of heights four and six,
+the two outermost layers at either end of the sumset force conditions
+on just two rows of the basis. We begin with the resulting
+one-dimensional problem.
+
+Write $I_n=\{0,\ldots,n\}$. A pair of rows $B,C\subseteq I_n$ is
+\emph{complete} if
+\[
+                   B+B=B+C=I_{2n}.
+\]
+All sums here are ordinary integer sums, and an element may be used twice.
+The rows may intersect. There is no constraint on $C+C$. For real
+$w,v>0$ let $F_{w,v}(n)$ be the minimum of $w|B|+v|C|$ over complete
+pairs. The minimum exists since the domain is finite and $(I_n,I_n)$
+is complete.
+
+The continuous problem has two corresponding constraints.
+Let $\Lambda$ be Lebesgue measure restricted to $[0,2]$ (total mass two).
+For finite nonnegative Borel measures on the real line, $*$ denotes
+the pushforward of the product measure under addition. Write $|\mu|$
+for total mass. A pair $(\mu,\nu)$ is \emph{feasible} if both measures
+are supported on $[0,1]$ and
+\begin{equation}\label{eq:constraints}
+             \mu*\mu\ge 2\Lambda,\qquad \mu*\nu\ge\Lambda .
+\end{equation}
+Domination is tested on all Borel sets. Define $T(w,v)$ as the
+infimum of $w|\mu|+v|\nu|$ over this domain.
+
+\begin{theorem}[Variational principle]\label{thm:main}
+For every feasible $(\mu,\nu)$ and every $\varepsilon>0$, there is an
+integer $N$ such that at each $n\ge N$ a complete pair $B,C$ satisfies
+\[
+  |B|/\sqrt n\le|\mu|+\varepsilon,\qquad
+  |C|/\sqrt n\le|\nu|+\varepsilon .
+\]
+For every $w,v>0$ the infimum $T(w,v)$ is attained, and
+$\displaystyle\lim_{n\to\infty}F_{w,v}(n)/\sqrt n=T(w,v)$.
+\end{theorem}
+
+The factor two in the self-convolution reflects the two orders of a
+nondiagonal representation. In a mixed sum, the row labels specify the
+order. The difficult direction of the theorem is recovery from measures:
+at every sufficiently large width one must cover \emph{each} integer in
+$I_{2n}$ while meeting both cardinality bounds. The input measures may
+have atoms. Recovery controls the sizes of the two rows and gives no
+effective threshold for $n$ at a prescribed error.
+
+\subsection{Rectangles of height four and six}
+Define $K_{2h}(n)$ to be the least cardinality of
+$A\subset I_n\times I_h$ with $A+A=I_{2n}\times I_{2h}$.
+Even if the half-box hypothesis is omitted, it follows from the equality
+by considering $2a$ for each $a\in A$. For $h=2,3$ the two-row problem
+captures the full optimization.
+\begin{proposition}\label{prop:heights}
+For each $n\ge0$,
+$K_4(n)=F_{2,1}(n)$ and $K_6(n)=F_{2,2}(n)$.
+\end{proposition}
+\begin{proof}
+For three physical rows $(U,C,W)$, the extreme two target rows at
+each end force $(U,C)$ and $(W,C)$ to be complete. Choose the smaller
+outer row as $B$. The replacement $(B,C,B)$ costs at most the original
+layout and its five sum layers contain respectively $B+B,B+C,B+B,B+C,B+B$.
+Conversely each complete pair gives precisely such a layout.
+
+For four rows $(R_0,R_1,R_2,R_3)$ both $(R_0,R_1)$ and $(R_3,R_2)$
+are complete by the same extreme-layer test. Copy the pair of smaller
+total cardinality as $(B,C,C,B)$. The layers numbered $0,1,2,3$
+contain $B+B,B+C,B+C,B+B$, respectively, and reflection supplies
+layers $4,5,6$. This proves both inequalities for the minimum, since
+a complete pair may also be used as the initial choice.
+\end{proof}
+
+\begin{corollary}\label{cor:heights}
+Along all positive integer half-widths,
+$K_4(n)=T(2,1)\sqrt n+o(\sqrt n)$ and
+$K_6(n)=T(2,2)\sqrt n+o(\sqrt n)$.
+\end{corollary}
+
+\subsection{Antecedents and proof structure}
+For planar additive bases, Kohonen, Koivunen and Rajam\"aki use edge rows
+to bound the size of a basis for a rectangle \cite[Lemmas 2--3 and Theorem 10]{kkr2018}.
+The continuous comparison has an important precedent in
+Chapter 5 of Zumalac\'arregui P\'erez's thesis on multiple additive
+representations \cite[Theorems 24--27]{zum2014}, which credits joint
+work with Cilleruelo and Vinuesa. Its lower-bound comparison allows
+fixed multiplicity. The random construction in Theorem 25 uses a
+growth hypothesis to obtain concentration after sampling.
+Here the required multiplicity stays fixed, all integer sums must survive,
+and both costs refer to the same realized layout. Related difference-basis
+problems use autocorrelations and lifts of differences
+\cite{kravitz,schmutztait}. Product constructions for difference bases
+go back to R\'edei and R\'enyi and to Erd\H os and G\'al
+\cite{redeirenyi,erdosgal}.
+
+Our matching construction owes a direct debt to the anonymous
+restricted sparse ruler manuscript \cite[Lemma 2 and Section 3]{anonymous2026}.
+The reuse of finite-field subspaces for prescribed matchings and the
+passage from cyclic coordinates to integer witnesses both inform our
+argument. For sums we need a discount at both ends, of size $1/q$
+with $q^2+1$ slots, and a way to select a common short endpoint class for
+every pair in a target matching. The classical cyclic difference sets
+used to build the phase law are due to Singer \cite{singer1938}.
+
+For the lower bound we smooth the counting measures of a complete pair
+and repair the resulting deficit at the diagonal and the endpoints
+(Section~\ref{sec:lower}). For the upper bound we first construct a
+cyclic phase law that retains nearly all available pairs at each target
+(Section~\ref{sec:phase}). We then assign finite-field labels to the
+ends of matching edges (Section~\ref{sec:discount}). These labels let
+us choose integer representations at neighbouring addresses with
+compatible carries. After filling the remaining gaps, we can pass from
+one finite configuration to all sufficiently large widths
+(Section~\ref{sec:recovery}). Section~\ref{sec:limit} combines the
+two bounds. Sections~\ref{sec:evaluation} and~\ref{sec:postage} give
+the effective approximation and the one-dimensional range bound.

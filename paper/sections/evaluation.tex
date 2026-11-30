@@ -1,0 +1,115 @@
+\section{Effective bounds on the variational constants}\label{sec:evaluation}
+We approximate $T=T(w,v)$ by a transport problem on a finite grid.
+Its minimum gives a lower bound for $T$. Smoothing a grid solution
+gives the upper bound, and rounding its outer masses leads to a finite
+algorithm for rational weights. The grid scale $m$ is independent of
+the integer half-width $n$.
+
+\subsection{A transport relaxation}
+Fix $m\ge1$. Place nonnegative masses $a_i,b_i$ at $i/m$ for
+$0\le i\le m$. At each source index $0\le l\le 2m$ the two available
+capacities are $c_l^{(2)}=\sum_{i+j=l}a_i a_j$ and
+$c_l^{(1)}=\sum_{i+j=l}a_i b_j$. For each layer $d=1,2$ introduce a
+nonnegative flow $h^{(d)}_{lk}$ from source $l$ to target cell
+$[k/m,(k+1)/m)$, where $0\le k<2m$, subject to
+\[
+ h^{(d)}_{lk}=0\ (|l-k|>2),\qquad
+ \sum_k h^{(d)}_{lk}\le c_l^{(d)},\qquad
+ \sum_l h^{(d)}_{lk}=d/m .
+\]
+Let $D_m$ be the least cost $w\sum_i a_i+v\sum_i b_i$.
+\begin{theorem}\label{thm:grid}
+Set $\tau=m^{-2/3}$. If $\tau<1/8$ and $3/m<2\tau$, then
+\begin{equation}\label{eq:grid-bound}
+    D_m\le T\le
+       \frac{D_m}{1-3/(2m\tau)}+8(w+v)\sqrt{2\tau/\pi}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Given a feasible continuous pair, bin the mass at $x$ according to
+$\lfloor mx\rfloor$, assigning the point $1$ to bin $m$. For each
+layer let $\xi$ be the corresponding convolution. By domination,
+the Radon--Nikodym derivative $g$ of the demand measure $d\Lambda$
+with respect to $\xi$ exists and $0\le g\le1$ almost everywhere.
+Weight the product measure of its two rows by $g(x+y)$. Its image
+under addition is exactly $d\Lambda$. Split it according to source
+$l=\lfloor mx\rfloor+\lfloor my\rfloor$ and target
+$k=\lfloor m(x+y)\rfloor$. The set $\{(x,y):x+y=2\}$ has zero
+weighted mass because $d\Lambda$ assigns zero mass to $\{2\}$.
+Every used pair satisfies $|l-k|\le2$, the source capacities hold
+because $g\le1$, and the cell demands follow by pushforward.
+The resulting grid solution has the same cost, so $D_m\le T$.
+The flow constraints are closed, and a bound on the cost bounds the
+masses, capacities and flows. Compactness in finite dimensions gives
+attainment.
+
+Conversely spread each $h_{lk}^{(d)}$ uniformly on the $k$th target
+cell while keeping its source at $l/m$. This couples $d\Lambda$ to
+a submeasure of the atomic convolution, with displacement at most
+$\delta=3/m$. Put $\lambda=1-2\tau$, contract each row by
+$x\mapsto\tau+\lambda x$, then convolve each with uniform probability
+on $[-\tau,\tau]$. The resulting rows still lie in $[0,1]$. At the
+sum level the displacement is at most $\lambda\delta\le\delta$ and
+the smoothing density is
+\[
+                K(z)=\frac{(1-|z|/(2\tau))_+}{2\tau}.
+\]
+The contracted target measure has density $d/\lambda$ on
+$[2\tau,2-2\tau]$. For $s\in[4\tau,2-4\tau]$ integration against
+the coupling bounds the smoothed source density below by
+\[
+ \frac d\lambda\int_{\mathbb R}\inf_{|e|\le\delta}K(z+e)\,dz
+ =\frac d\lambda\bigl(1-\delta/(2\tau)\bigr)^2 .
+\]
+Indeed the integrand uses $|z|+\delta$ in place of $|z|$, and the
+whole nonzero part lies inside the integration window. Thus scaling
+both rows by $(1-\delta/(2\tau))^{-1}$ suffices on the interior.
+
+To each row add the density
+$\sqrt{2/\pi}\,x^{-1/2}\mathbf 1_{(0,4\tau)}(x)$ and its reflection
+at $1/2$. At $0<s<4\tau$ the low cap convolved with itself has density
+$(2/\pi)\int_0^s[x(s-x)]^{-1/2}dx=2$, by $x=s\sin^2 t$.
+The reflected cap covers the other end. Null boundary points do not
+affect measure domination. Each row gains mass $8\sqrt{2\tau/\pi}$
+from the two caps. Adding the costs proves \eqref{eq:grid-bound}.
+\end{proof}
+
+\subsection{Finite rational optimization}
+For positive rational $w,v,\rho$ restrict $a_i$ to $\rho\mathbb N_0$
+and denote the new minimum by $D_{m,\rho}$. Rounding each outer
+mass up raises the cost by at most $w(m+1)\rho$ and preserves
+feasibility, since neither layer loses capacity. For $m$ and $\tau$
+as in Theorem~\ref{thm:grid}, it follows that
+\begin{equation}\label{eq:rounded}
+ D_{m,\rho}-w(m+1)\rho\le T\le
+   \frac{D_{m,\rho}}{1-3/(2m\tau)}+8(w+v)\sqrt{2\tau/\pi}.
+\end{equation}
+By Lemma~\ref{lem:attain} it suffices to enumerate outer vectors with
+$w\sum_i a_i\le3w+v+w(m+1)\rho$. For each, mixed capacities are
+linear in $b_i$ and self capacities are fixed. An exact rational
+linear program either certifies infeasibility or gives the least
+remaining cost. Taking the least over this finite list computes
+$D_{m,\rho}$. Choosing $\rho=m^{-2}$, boundedness of $D_{m,\rho}$
+and \eqref{eq:rounded} give interval width $O_{w,v}(m^{-1/3})$.
+The explicit bound also permits outward rational approximation to
+any prescribed precision of the real factors in \eqref{eq:rounded}.
+
+For completeness, flows may be eliminated by the capacitated
+bipartite cut criterion. For fixed capacities a layer is feasible
+exactly when every interval of target indices $[u,v']$ has capacity
+at least $d(v'-u+1)/m$ in its source neighbourhood.
+Necessity follows by summation. For sufficiency use the flow cut
+condition on an arbitrary target set. Split its source neighbourhood
+into maximal runs of consecutive indices. The neighbours of a given
+target form an interval lying entirely in one run. In that run fill in
+all target indices between its extreme targets. The minimum and maximum
+of the neighbouring source indices stay the same, so the enlargement
+has exactly the old neighbourhood. Apply the interval condition and
+sum over runs. This proves the cut criterion for every target set.
+
+The error estimate controls the accuracy of this procedure for the
+continuous minimum. A certified numerical interval at a chosen
+precision requires carrying out the outer enumeration and solving
+the resulting linear programs. The computational cost of that
+enumeration and the half-width threshold in integer recovery are
+separate from the grid error bound.

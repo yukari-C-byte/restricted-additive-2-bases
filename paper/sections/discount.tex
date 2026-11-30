@@ -1,0 +1,114 @@
+\section{Finite-field labels shared by both ends of a matching}\label{sec:discount}
+
+The one-sided construction for sparse rulers \cite[Lemma 2]{anonymous2026}
+uses a single subspace per vertex, even when that vertex participates
+in many prescribed matchings. The extension-field slopes, the use of a
+separate plane for each matching, and the passage to annihilators here
+are directly inspired by that construction. With $q^2+1$ edges per
+matching we can give both ends subgroups of the same reduced size
+in an arbitrary finite simple graph.
+
+\begin{theorem}[Two-sided matching discount]\label{thm:discount}
+Let $q$ be a prime power. In a finite simple graph prescribe a finite
+family of matchings, each of size $q^2+1$, with no edge in two matchings.
+There is a finite abelian group $V$ and one subgroup $P_v$ per vertex
+such that $q|P_v|=\sqrt{|V|}$ and
+\[
+ \bigcup_{\{u,v\}\in M}(P_u+P_v)=V
+\]
+for every prescribed matching $M$.
+\end{theorem}
+
+\begin{proof}
+Put $K=\mathbb F_{q^2}$. Work first with one matching, called a block.
+In a sufficiently large finite extension $E_0/K$ fix $\theta\notin K$
+and the $K$-plane
+\[
+ H=\{(u+\theta v,v):u,v\in K\}\subset E_0^2 .
+\]
+Assign its $q^2+1$ lines bijectively to the edges. Choose a nonzero representative
+$(w_i,z_i)$ on each line. The $w_i$ are nonzero and the slopes
+$\lambda_i=z_i/w_i$ are distinct, being $0$ and the reciprocals of
+$\theta+u$, $u\in K$. Treat each unmatched vertex as a singleton group
+and assign distinct unused slopes to the singleton groups. An edge forms one group with
+a designated base end and a modified end.
+
+Over an extension $E/E_0$ to be chosen, give a base end or singleton
+the $K$-linear operator and offset $(\lambda_i I,0)$. At a modified
+end use
+\[
+ T_i x=(\lambda_i+t)x-tw_i f_i(x),\qquad a_i=tw_i ,
+\]
+where $t\ne0$ is shared by all modified ends and $f_i:E\to K$
+is $K$-linear with $f_i(w_i)=1$.
+The difference of the operators at the two ends of an edge has kernel $Kw_i$ and
+image $t\ker f_i$, which excludes $a_i$. We choose the parameter
+so that every difference between operators in distinct groups is
+invertible.
+
+Use an indeterminate $X$ over $E_0$. For each ordered difference
+$d=\lambda_i-\lambda_j$ of distinct slopes and every line representative
+$w_b$, list the two rational functions
+\[
+              Xw_b/d,\qquad Xw_b/(d+X).
+\]
+Their denominators are nonzero at $X=0$, and their values there are
+zero. For each $i$ and each $K$-linear combination of the list,
+subtract the combination from the nonzero constant $w_i$ and clear
+denominators. The resulting polynomial is nonzero at zero. There are
+finitely many such tests, because $K$ is finite. Let $A(X)$ be the
+product of all test polynomials and denominators. Adjoin to $E_0$ a
+root $t$ of an irreducible factor of $1+X^2A(X)$. This gives a finite
+field $E/E_0$ and $tA(t)\ne0$. No $w_i$ lies in the $K$-span of the
+specialized list, so a linear extension from a basis gives $f_i$ taking
+the value one on $w_i$ and zero on that span.
+For two unrelated modified ends the equation $(T_i-T_j)x=0$ gives,
+with $d=\lambda_i-\lambda_j$,
+\[
+ x=(tw_i/d) f_i(x)-(tw_j/d) f_j(x).
+\]
+Applying $f_i$ and $f_j$ gives $f_i(x)=f_j(x)=0$, since both
+functionals vanish on the two specialized coefficients. Hence $x=0$, and
+the difference is invertible. For a modified and a base end the equation
+is $x=(tw_i/(d+t))f_i(x)$ and again $x=0$. Two unrelated base ends
+have distinct scalar operators.
+
+Use this construction separately for every block $d$, with fields $E_d$.
+Write $T_{v,d}$ and $a_{v,d}$ for the operator and offset at vertex
+$v$ in block $d$.
+Write $X=\bigoplus_d E_d$, $h=\dim_K X$, $W=X\oplus X\oplus K$, and
+\[
+ U_v=\{(x,(T_{v,d}x_d+c a_{v,d})_d,c):x\in X,\ c\in K\}.
+\]
+For an edge of block $d$ the common-vector equation in that block forces
+$c=0$, since its offset lies outside the difference image. In other
+blocks the ends lie in distinct groups, so all other coordinates vanish.
+The intersection $U_u\cap U_v$ is precisely its assigned line
+$K(w_i,z_i)$ in the copy of $H$ at block $d$. Take $V=W^\vee$ and
+$P_v=U_v^\perp$. Their dimensions over $K$ are $2h+1$ and $h$,
+respectively. Each $\phi\in V$ kills a line of the plane at $d$,
+and the corresponding edge realizes $\phi$, since
+$(U_u\cap U_v)^\perp=P_u+P_v$. With no blocks take $W=K$ and $P_v=0$.
+\end{proof}
+
+\begin{lemma}[Private planes and alternative edges]\label{lem:private-slots}
+In a block one may put several candidate edges in the same slot (line).
+Assume the edges of the block are vertex-disjoint and that on every
+registered edge its ends occupy distinct groups in every other block.
+Then every candidate in the slot realizes every functional killing its
+line, with the same vertex prices as above. The slot can be chosen
+using only two $K$-coordinates of the requested functional; all other
+coordinates may be specified afterwards.
+\end{lemma}
+
+\begin{proof}
+Give all base ends of the slot the same base operator, and all its
+modified ends the same modified operator and offset. The intersection
+calculation for a registered edge uses only its own slot and comparisons
+of distinct groups elsewhere. Thus its exact annihilator sum is again
+the hyperplane killing that line. The private planes are in direct
+sum in $W$. Extend their combined bases to a basis of $W$ and use the
+dual coordinates. The two private entries determine the restriction to
+the plane. Choose a line on which this restriction vanishes. The
+functional vanishes on that line for every choice of its remaining entries.
+\end{proof}
