@@ -18,25 +18,30 @@
 Discovery Lab is the research project and publisher.}
 \subjclass[2020]{Primary 11B13}
 \keywords{Additive bases, sumsets, convolution of measures, postage stamp problem}
-\date{November 30, 2026. Research manuscript, version 1.0.0.}
+\date{December 3, 2026. Research manuscript, version 1.1.0.}
 \begin{document}
 \begin{abstract}
-Let $B,C\subseteq\{0,\ldots,n\}$ satisfy $B+B=B+C=\{0,\ldots,2n\}$.
-For positive $w,v$, the minimum of $(w|B|+v|C|)/\sqrt n$ converges
-to the least weighted mass of two measures on $[0,1]$ satisfying
-self- and mixed-convolution inequalities. For every feasible pair of
-measures and every $\varepsilon>0$, all sufficiently large $n$ admit
-one pair of rows whose sizes divided by $\sqrt n$ are at most the
-respective masses plus $\varepsilon$. This gives the leading terms for
-the minimum sizes of restricted planar bases of heights four and six.
-For the ordinary one-dimensional range $R(k)$ with $k$ elements, we
-obtain $\liminf_{k\to\infty}R(k)/k^2\ge\pi/8$. Lean verifies the
-variational principle and these applications. The effective approximation
+We prove an integer recovery theorem for single coverage. Let
+$\mu,\nu$ be finite positive measures on $[0,1]$ whose self-convolution
+$\mu*\mu$ and mixed convolution $\mu*\nu$ dominate respectively twice
+and once Lebesgue measure on $[0,2]$. For every $\varepsilon>0$ and
+every sufficiently large integer $n$, one pair of sets
+$B,C\subseteq\{0,\ldots,n\}$ satisfies
+$B+B=B+C=\{0,\ldots,2n\}$ with each cardinality divided by $\sqrt n$
+at most the corresponding mass plus $\varepsilon$. Together with the
+converse bound this identifies the limiting minimum for every positive
+weighted cost and gives the leading terms for restricted planar bases
+of heights four and six. Applying recovery to a profile of Kwa\'snicki
+gives $\liminf_{k\to\infty}R(k)/k^2\ge\pi/8$ for the ordinary range.
+Alzahrani reports Ford's conjecture of this value for the upper limit. Lean checks the
+variational principle, the two height asymptotics and the range bound.
+The effective approximation
 of the continuous minimum, with an explicit error bound, has a paper
 proof only. The work has yet to undergo formal peer review by human
 mathematicians.
 \end{abstract}
 \maketitle
+\raggedbottom
 \input{sections/model}
 \input{sections/lower}
 \input{sections/phase}

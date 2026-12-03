@@ -14,3 +14,17 @@ Apply the limit to $(w,v)=(2,1)$ and $(2,2)$ and substitute the
 identities in Proposition~\ref{prop:heights}. Subtracting the limit
 and multiplying by $\sqrt n$ gives the indicated remainders.
 \end{proof}
+
+\paragraph{The restricted single row.}
+To read off the one-row case, write $r(n)$ for the least size of
+$B\subseteq I_n$ with $B+B=I_{2n}$, and $A_*$ for the infimum of
+$|\mu|$ under the self-convolution constraint alone, retaining the
+support and positivity conditions. Then $r(n)/\sqrt n\to A_*$.
+Indeed, pairing any such $\mu$ with $\mu/2$ gives the upper limit by
+recovery. For the lower limit use $(B,B)$ in Lemma~\ref{lem:finite-lower}
+with weights $(1,v)$. Since $r(n)=O(\sqrt n)$, this gives
+$A_*\le T(1,v)\le(1+v)\liminf_n r(n)/\sqrt n$. Let $v$ decrease to
+zero. The same compactness argument as in Lemma~\ref{lem:attain}
+gives attainment. This specialization concerns exact restricted sums.
+In Section~\ref{sec:postage} we use them as witnesses for an ordinary
+range, where further sums are allowed.

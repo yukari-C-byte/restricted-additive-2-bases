@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT / "paper.pdf")
     parser.add_argument("--log", type=Path, help="optional location for the final TeX log")
     args = parser.parse_args()
-    env = dict(os.environ, SOURCE_DATE_EPOCH="1795996800", FORCE_SOURCE_DATE="1", LC_ALL="C", TZ="UTC")
+    env = dict(os.environ, SOURCE_DATE_EPOCH="1796256000", FORCE_SOURCE_DATE="1", LC_ALL="C", TZ="UTC")
     with tempfile.TemporaryDirectory(prefix="ro-paper-") as staging:
         build = Path(staging)
         for pattern in ("*.tex", "*.bib", "sections/*.tex"):

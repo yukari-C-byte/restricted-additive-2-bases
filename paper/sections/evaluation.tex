@@ -3,7 +3,11 @@ We approximate $T=T(w,v)$ by a transport problem on a finite grid.
 Its minimum gives a lower bound for $T$. Smoothing a grid solution
 gives the upper bound, and rounding its outer masses leads to a finite
 algorithm for rational weights. The grid scale $m$ is independent of
-the integer half-width $n$.
+the integer half-width $n$. Schinzel and Schmidt
+\cite[Theorem 1]{schinzelschmidt} already obtain a comparison of order
+$m^{-1/3}$ for an extremum with a cap on autoconvolution and real weights.
+Here the issue is to preserve two lower bounds, including near the
+ends of the interval, with a certified cost for the repair.
 
 \subsection{A transport relaxation}
 Fix $m\ge1$. Place nonnegative masses $a_i,b_i$ at $i/m$ for

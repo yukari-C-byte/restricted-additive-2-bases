@@ -1,12 +1,20 @@
 \section{Finite-field labels shared by both ends of a matching}\label{sec:discount}
 
-The one-sided construction for sparse rulers \cite[Lemma 2]{anonymous2026}
-uses a single subspace per vertex, even when that vertex participates
-in many prescribed matchings. The extension-field slopes, the use of a
-separate plane for each matching, and the passage to annihilators here
-are directly inspired by that construction. With $q^2+1$ edges per
-matching we can give both ends subgroups of the same reduced size
-in an arbitrary finite simple graph.
+Our starting point and direct inspiration is the sparse ruler
+construction \cite[Lemma 2]{anonymous2026}. For prime $q$ it treats
+bipartite matchings of $q+1$ edges, with no repeated edge across
+matchings. In units of $\sqrt{|V|}$ the two sides cost $1$ and $1/q$.
+It also gives full coverage from any two distinct vertices on the
+first side. We borrow its extension-field slopes, private plane for
+each matching, reuse of one subspace per vertex and passage to
+annihilators to obtain a hyperplane cover.
+
+For self-sums we want a vertex to play either role. We allow a general
+simple graph and charge $1/q$ at every vertex, using $q^2+1$ edges
+per matching. We require no coverage from individual pairs outside
+the matching conditions. The key step below separates even two
+modified ends in distinct groups by making their operator difference
+invertible.
 
 \begin{theorem}[Two-sided matching discount]\label{thm:discount}
 Let $q$ be a prime power. In a finite simple graph prescribe a finite
@@ -90,6 +98,11 @@ respectively. Each $\phi\in V$ kills a line of the plane at $d$,
 and the corresponding edge realizes $\phi$, since
 $(U_u\cap U_v)^\perp=P_u+P_v$. With no blocks take $W=K$ and $P_v=0$.
 \end{proof}
+
+For integer recovery in Section~\ref{sec:recovery}, we also need to
+choose an edge after a carry is known. We allow alternatives on one
+line. In this setting all ends assigned to the same slot form one
+group in that block, and unmatched vertices remain singletons.
 
 \begin{lemma}[Private planes and alternative edges]\label{lem:private-slots}
 In a block one may put several candidate edges in the same slot (line).

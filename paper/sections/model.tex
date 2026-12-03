@@ -46,7 +46,11 @@ order. The difficult direction of the theorem is recovery from measures:
 at every sufficiently large width one must cover \emph{each} integer in
 $I_{2n}$ while meeting both cardinality bounds. The input measures may
 have atoms. Recovery controls the sizes of the two rows and gives no
-effective threshold for $n$ at a prescribed error.
+effective threshold for $n$ at a prescribed error. It does not prescribe
+weak limits of the empirical measures. The order of the quantifiers
+matters even for costs alone. For each positive weight pair, at least one
+of $(1,3)$ and $(3,1)$ costs no more than $(2,2)$, although neither
+meets both component bounds.
 
 \subsection{Rectangles of height four and six}
 Define $K_{2h}(n)$ to be the least cardinality of
@@ -80,20 +84,43 @@ $K_6(n)=T(2,2)\sqrt n+o(\sqrt n)$.
 \end{corollary}
 
 \subsection{Antecedents and proof structure}
-For planar additive bases, Kohonen, Koivunen and Rajam\"aki use edge rows
-to bound the size of a basis for a rectangle \cite[Lemmas 2--3 and Theorem 10]{kkr2018}.
-The continuous comparison has an important precedent in
-Chapter 5 of Zumalac\'arregui P\'erez's thesis on multiple additive
-representations \cite[Theorems 24--27]{zum2014}, which credits joint
-work with Cilleruelo and Vinuesa. Its lower-bound comparison allows
-fixed multiplicity. The random construction in Theorem 25 uses a
-growth hypothesis to obtain concentration after sampling.
-Here the required multiplicity stays fixed, all integer sums must survive,
-and both costs refer to the same realized layout. Related difference-basis
-problems use autocorrelations and lifts of differences
-\cite{kravitz,schmutztait}. Product constructions for difference bases
-go back to R\'edei and R\'enyi and to Erd\H os and G\'al
-\cite{redeirenyi,erdosgal}.
+Kohonen, Koivunen and Rajam\"aki \cite[Lemmas 2--3 and Theorem 10]{kkr2018}
+use the extreme rows of a restricted planar basis, reduce height two
+to one dimension and bound the efficiency at height four. Proposition~\ref{prop:heights}
+uses the same edge constraints to reduce both heights four and six
+exactly to weighted minima.
+
+Schinzel and Schmidt \cite[Theorem 1]{schinzelschmidt} compare
+squares of polynomials with nonnegative real coefficients to a continuous
+autoconvolution extremum, with error $O(n^{-1/3})$. On the same side
+of the inequality, Cilleruelo, Ruzsa and Vinuesa
+\cite[Theorem 1.4 and Sections 5--7]{crv} maximize mass subject to
+$f*f\le1$ on the sum range, with $f$ supported on $[0,1]$.
+They identify this supremum with the large-$g$ limit of the normalized
+upper and lower asymptotic sizes of generalized Sidon sets, which allow
+at most $g$ ordered representations per sum.
+
+A closer analogue imposes a lower bound on self-convolution.
+Zumalac\'arregui P\'erez \cite[Chapter 5, Theorems 24--27]{zum2014}
+reports joint work with Cilleruelo and Vinuesa on interval bases.
+For bounded densities and a support interval of length $\alpha>1/2$ relative to a unit target,
+the necessary mass bound applies at fixed multiplicity $g$. The sampling
+approximation uses a growing representation scale, and equality with the
+continuous optimum is obtained by sending $g$ to infinity after taking
+the lower and upper limits as the width grows. The upper construction
+works at all sufficiently large widths once $g$ is sufficiently large.
+At exactly half the target length a bounded density cannot maintain
+a positive lower bound near the ends of the sum interval.
+
+For differences, Kravitz \cite[Theorem 1.2]{kravitz} obtains a similar
+iterated limit using autocorrelation. Schmutz and Tait
+\cite[Theorem 1]{schmutztait} prove existence of the width limit for
+each fixed $g$ for integer difference bases. Product constructions for
+differences go back to R\'edei and R\'enyi and to Erd\H os and G\'al
+\cite{redeirenyi,erdosgal}. Our allowed support interval has half the target length. We recover ordinary integer sums at coverage one throughout
+the interval for every sufficiently large width. A single pair meets
+both mass bounds, a conclusion stronger than optimizing each weighted
+total separately.
 
 Our matching construction owes a direct debt to the anonymous
 restricted sparse ruler manuscript \cite[Lemma 2 and Section 3]{anonymous2026}.
@@ -107,7 +134,8 @@ used to build the phase law are due to Singer \cite{singer1938}.
 For the lower bound we smooth the counting measures of a complete pair
 and repair the resulting deficit at the diagonal and the endpoints
 (Section~\ref{sec:lower}). For the upper bound we first construct a
-cyclic phase law that retains nearly all available pairs at each target
+single cyclic law and graph with nearly uniform lower bounds on the
+mass of usable pairs at every target
 (Section~\ref{sec:phase}). We then assign finite-field labels to the
 ends of matching edges (Section~\ref{sec:discount}). These labels let
 us choose integer representations at neighbouring addresses with
@@ -116,3 +144,8 @@ one finite configuration to all sufficiently large widths
 (Section~\ref{sec:recovery}). Section~\ref{sec:limit} combines the
 two bounds. Sections~\ref{sec:evaluation} and~\ref{sec:postage} give
 the effective approximation and the one-dimensional range bound.
+For the latter we apply recovery to a density recorded by
+Kwa\'snicki~\cite{kwasnicki2019}. Alzahrani~\cite{alzahrani2016}
+reports Ford's conjecture for the ordinary upper limit. Our lower
+bound holds along all large cardinalities up to an arbitrarily small
+loss and leaves the opposite inequality open.

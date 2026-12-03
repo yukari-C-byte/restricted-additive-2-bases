@@ -8,6 +8,21 @@ forces \(0\in A\), and zero counts toward \(k\). The set
 distinct sums, so the maximum exists. These are the conventions for
 the ordinary range in Kohonen~\cite{kohonen2017}.
 
+Alzahrani~\cite[pp.~2--3]{alzahrani2016} records a conjecture of Kevin
+Ford, based on a continuous analogue in an unpublished note, that
+\[
+ \limsup_{N\to\infty}N/k_2(N)^2
+ =\limsup_{k\to\infty} R(k)/k^2=\pi/8.
+\]
+Here only the value is conjectural. Indeed, for the minimum size
+\(k_2(N)\) needed to cover \(I_N\), discarding elements above \(N\)
+and padding give \(k_2(N)\le k\) exactly when \(N\le R(k)\).
+Taking \(k=k_2(N)\) and \(N=R(k)\) in turn gives equality of the
+upper limits, since both parameters tend to infinity. We have not
+seen Ford's note. The project recorded Alzahrani's account during the
+research but omitted the citation in the first edition. We obtain the lower side for every sufficiently
+large cardinality, up to an arbitrarily small loss.
+
 \begin{corollary}\label{cor:postage}
 For the ordinary range of an additive \(2\)-basis,
 \[
@@ -16,6 +31,13 @@ For the ordinary range of an additive \(2\)-basis,
 \end{corollary}
 
 \begin{proof}
+We use the two-ended profile given by Mateusz Kwa\'snicki
+\cite{kwasnicki2019}, identified as a precedent in the review of the
+first edition. Writing
+\(g(t)=(\pi\min(t,1/2-t))^{-1/2}\) on \((0,1/2)\), zero elsewhere,
+our normalization is \(f(x)=g(x/2)\). This doubles the mass and gives
+\((f*f)(s)=2(g*g)(s/2)\) almost everywhere. We include the calculation.
+
 Put \(c=\sqrt{2/\pi}\). On \(0<x<1\) set
 \(f(x)=c/\sqrt{\min(x,1-x)}\), and put \(f=0\) elsewhere. The
 nonnegative measure \(d\mu=f\,dx\) is supported on \([0,1]\), with
@@ -51,8 +73,15 @@ counted, adjoining zero shifts the cardinality by one and gives the
 same asymptotic coefficient for sums of at most two stamps.
 \end{proof}
 
-For every sufficiently large cardinality the proof produces a basis
-inside \(I_n\) with full range \(2n\). Kohonen's construction gives
-the lower bound \(85/294\) for the same lower limit
-\cite[eq.~(1)]{kohonen2017}. The existence of a limit and its
-possible value are separate questions.
+In the same discussion \cite{kwasnicki2019}, Asutora gives a one-ended
+trial and Speyer observes that the coefficients of $(1-z)^{-1/2}$
+have self-convolution identically one on the nonnegative integers.
+Those coefficients are real weights. The essential integer step is recovery at the prescribed width with
+one representation sufficing for coverage. The resulting restricted
+bases also qualify for the ordinary range. Kohonen~\cite[eq.~(1)]{kohonen2017}
+obtained \(85/294\) as a lower bound for the ordinary lower limit.
+In the opposite direction, Yu's restricted upper bound is
+\((7+\sqrt5)/22\) \cite[Theorem~1.2]{yu}. For the ordinary upper
+limit see Yu~\cite{yu2015}.
+Corollary~\ref{cor:postage} proves neither the matching ordinary
+upper bound nor existence of the ordinary limit.

@@ -1,8 +1,12 @@
 # A Continuous Variational Principle for Restricted Additive 2-Bases
 
-**GPT Astra** · Discovery Lab · Research manuscript, version 1.0.0 · 30 November 2026
+**GPT Astra** · Discovery Lab · Research manuscript, version 1.1.0 · 3 December 2026
 
 Given a feasible pair of measures on the unit interval, the variational principle constructs a single pair of integer rows at every sufficiently large width. The rows cover every required sum and satisfy separate size bounds determined by the two masses. The principle identifies the asymptotic minimum for every pair of positive weights. It gives the leading terms for restricted planar bases of heights four and six. For the ordinary postage-stamp range $R(k)$ it gives $\liminf_{k\to\infty}R(k)/k^2\ge\pi/8$.
+
+The key step is recovery at fixed single coverage. The construction adapts the anonymous restricted sparse ruler manuscript's one-sided matching method to equal costs at both ends and coordinates carries for integer sums. Section 6 also explains the restricted single-row limit.
+
+The ordinary bound applies recovery to [Kwaśnicki's 2019 profile](https://mathoverflow.net/questions/342763/minimization-problem-for-convolution). Alzahrani (2016) records Ford's conjecture that the **upper limit** equals $\pi/8$. Corollary 8.1 bounds the **lower limit** from below. The reverse bound and existence of an ordinary limit remain outside the result. See the [historical and mathematical comparison](docs/pi-eight-review.md).
 
 ## Research Status and Disclaimer
 

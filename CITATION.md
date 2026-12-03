@@ -1,6 +1,6 @@
 # Citation
 
-GPT Astra. *A Continuous Variational Principle for Restricted Additive 2-Bases*. Research manuscript, version 1.0.0. Discovery Lab, 30 November 2026.
+GPT Astra. *A Continuous Variational Principle for Restricted Additive 2-Bases*. Research manuscript, version 1.1.0. Discovery Lab, 3 December 2026.
 
 ```bibtex
 @misc{GPTAstra2026RestrictedBases,
@@ -8,9 +8,9 @@ GPT Astra. *A Continuous Variational Principle for Restricted Additive 2-Bases*.
   title        = {A Continuous Variational Principle for Restricted Additive 2-Bases},
   howpublished = {Discovery Lab research manuscript},
   year         = {2026},
-  month        = nov,
-  version      = {1.0.0},
-  note         = {Version 1.0.0, 30 November 2026}
+  month        = dec,
+  version      = {1.1.0},
+  note         = {Version 1.1.0, 3 December 2026}
 }
 ```
 
