@@ -1,6 +1,6 @@
 # Project constant references
 
-[project-dependencies.tsv](project-dependencies.tsv) contains the project-to-project rows of the trace from `ROCore.m16_08` and `ROCore.m16_09`. It is a projection of the constant trace exported from the certified objects of replay 04. Its four columns are source module, fully qualified source name, target module, and fully qualified target name. Starting at either theorem, follow source → target, deduplicating full names including private names. Count the starting theorem itself.
+[project-dependencies.tsv](project-dependencies.tsv) contains the project-to-project rows of the trace from `ROCore.m16_08` and `ROCore.m16_09`. These are the Lean declarations for Theorem 1.1 and Corollary 1.3, respectively. The table contains only the project edges from the original core build. The graph hash in the [verification guide](../verification/README.md) covers the full trace, including edges into libraries. Its four columns are source module, fully qualified source name, target module, and fully qualified target name. Starting at either theorem, follow source → target, deduplicating full names including private names. Count the starting theorem itself.
 
 | Root | Project constants | Modules containing them |
 |---|---:|---:|
