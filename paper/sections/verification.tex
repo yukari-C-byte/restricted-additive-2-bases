@@ -3,9 +3,15 @@
 The variational principle (Theorem~\ref{thm:main}), the two height
 asymptotics (Corollary~\ref{cor:heights}) and the postage range bound
 (Corollary~\ref{cor:postage}) have proofs checked by the Lean kernel.
-The companion formalization also treats the phase law
-(Theorem~\ref{thm:phase-law}) and the matching construction
-(Theorem~\ref{thm:discount}). The effective approximation in
+Theorems~\ref{thm:phase-law} and~\ref{thm:discount} and
+Lemmas~\ref{lem:private-slots}, \ref{lem:digit-fibres}
+and~\ref{lem:buffers} have separate Lean specifications drawn from
+version 1.1.0 before the original Lean sources were consulted.
+Proofs using those sources establish all five specifications, including
+the exact sizes in Lemma~\ref{lem:digit-fibres}. For the two theorems,
+the original and new existence statements have also been proved equivalent.
+
+The effective approximation in
 Theorem~\ref{thm:grid} and the algorithm in Section~\ref{sec:evaluation}
 have been reviewed on paper and have no full Lean formalization.
 The companion verification guide records the evidence for each numbered
@@ -22,13 +28,13 @@ ruler construction pays for alternative representations. The resulting
 limits identify variational constants. Their closed forms and the
 optimal ordinary range coefficient remain undetermined here.
 
-This work was carried out within Discovery Lab, an experimental research
-project exploring AI-driven scientific discovery under human supervision.
-AI systems led the mathematical research and developed the formal proofs.
-GPT Astra is the project's research attribution for this work. Separate
-AI reviewers within the project examined the paper arguments and the
-mathematical meaning of the principal formal statements. The work has
-yet to undergo formal peer review by human mathematicians.
+Discovery Lab is an independent research project. AI systems made the
+mathematical discoveries reported here, developed the proofs and wrote
+the Lean formalization. Separate AI reviewers examined the arguments
+and the interpretation of the formal statements. The human project
+lead set the research goals, supervised the work, coordinated verification
+and made publication decisions. The work has yet to undergo formal
+peer review by human mathematicians.
 
 Kernel checking establishes a formal statement relative to its
 definitions and proof dependencies. Errors may remain in the choice

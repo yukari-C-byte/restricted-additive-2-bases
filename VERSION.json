@@ -1,0 +1,49 @@
+{
+  "title": "A Continuous Variational Principle for Restricted Additive 2-Bases",
+  "research_attribution": "Discovery Lab",
+  "version": "1.2.0",
+  "manuscript_date": "2026-12-12",
+  "repository": "https://github.com/yukari-C-byte/restricted-additive-2-bases",
+  "previous_release": {
+    "tag": "v1.1.0",
+    "commit": "e8da321f8ee2505bd352d2613b3c4c3cf797f0ca",
+    "paper_sha256": "c5d3c721aa4d8e77835a6c729952ca270cb3a9c03c87f6f5bb1f781345abd74a"
+  },
+  "base_commit": "7e6d7095bf8c2e5163e844cbd27347dd651d3528",
+  "paper": {
+    "path": "paper/paper.pdf",
+    "sha256": "e9cbd86bd53119e6c45f3eff67d31c55ba16cbb83acb1ff43dd2b5811cf4fc2e",
+    "pages": 19
+  },
+  "toolchain": "leanprover/lean4:v4.19.0",
+  "lock_sha256": "5840de18655292671d0e55236f38cf499710381fcb1bc1ac5e001fd588f444fd",
+  "unchanged_build_inputs": [
+    "verification/core-source-hashes.json",
+    "verification/postage-source-hashes.json"
+  ],
+  "comparison": {
+    "source_paper": "v1.1.0",
+    "specification_freeze": "1.0.0",
+    "proof_snapshot": "2.0.0",
+    "specification_archive_sha256": "14988746632b1a813b09181f9118522d56feef26f88b085dd5c66974bab5c8d5",
+    "specification_manifest_sha256": "8fb11351c246798c8857e9e244e317458c37b00e9d8be41b56db52e89cc50971",
+    "freeze_record_sha256": "4b270f5162122555ad3c3485b3ad111d0959da96264342c02fb6b038237cea4d",
+    "independence_record_sha256": "e5b467c22832504db773719d2008347f6a45459aa8b1a6bc037f0a4207bc406c",
+    "proof_archive_sha256": "84a4177b63b74125236a7ffaa285b36fc12e28c4f9bc0cf6842eaab39d1054cb",
+    "proof_manifest_sha256": "1fadec065b73547a71ad69ff6384e1a2740b36b66469ef8ee7fc37310d2468d2",
+    "source_lists": [
+      "verification/Independent/phase1.sha256",
+      "verification/Independent/phase2.sha256"
+    ],
+    "joint_targets": [
+      "Comparison.allFive",
+      "Comparison.extraTargets"
+    ],
+    "historical_equivalences": [
+      "Comparison.iff31",
+      "Comparison.matching_equiv"
+    ],
+    "build_record": "verification/Independent/receipt.json",
+    "tested_on": "2026-12-12"
+  }
+}

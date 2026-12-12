@@ -1,0 +1,308 @@
+Theorem31 : Prop
+Theorem41 : Prop
+Lemma42 : Prop
+Lemma52 : Prop
+Lemma53 : Prop
+PhaseOne : Prop
+Lemma42Exact : Prop
+Lemma42Filled : Prop
+Lemma52Construction : Prop
+Lemma53Construction : Prop
+def RO0001.Theorem31 : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ M, ∃ (x : NeZero M), ∃ L, ∀ (t : ZMod M), 1 - ε ≤ L.density (L.hit t) ∧ (1 - ε) / 2 ≤ L.density (L.directed t)
+def RO0001.Theorem41 : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (E : B → Slot q → X × X),
+      Matchings G E →
+        ∃ V x,
+          ∃ (_ : Finite V),
+            ∃ P,
+              (∀ (x_2 : X), price q (Nat.card ↥(P x_2)) (Nat.card V)) ∧
+                ∀ (d : B) (z : V), ∃ s, Edge.realizes (fun x_2 => ↑(P x_2)) (E d s) z
+def RO0001.Lemma42 : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (A : Candidates q X B),
+      Blocks.Valid A G → ∃ L, L.serves A
+def RO0001.Lemma52 : Prop :=
+∀ (k : ℕ), ∃ D, 0 < D ∧ Digits.eventually52 k D
+def RO0001.Lemma53 : Prop :=
+∀ (k M : ℕ), 0 < M → ∀ (ξ : ℝ), 0 < ξ → ∀ (N : ℕ), ∃ P, N < P ∧ P.Coprime M ∧ ∃ D bad, Digits.Family53 k P ξ D bad
+def RO0001.PhaseOne : Prop :=
+Theorem31 ∧ Theorem41 ∧ Lemma42 ∧ Lemma52 ∧ Lemma53
+def RO0001.Lemma42Exact : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (A : Candidates q X B),
+      Blocks.Valid A G → ∃ L, L.exactConstruction A
+def RO0001.Lemma42Filled : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (A : Candidates q X B),
+      Blocks.Valid A G →
+        Blocks.filled A →
+          ∃ L,
+            L.serves A ∧
+              ∀ (d : B) (z : Fin 2 → L.K),
+                ∃ s, (A d s).Nonempty ∧ ∀ (φ : L.V), L.reads d φ = z → L.kills d s φ ∧ ∀ e ∈ A d s, L.realizes e φ
+def RO0001.Lemma52Construction : Prop :=
+∀ (k : ℕ),
+  let D := (k + 1).factorial;
+  ∃ p₀, 0 < p₀ ∧ ∀ (p : ℕ), p₀ ≤ p → p ≡ 1 [MOD D] → ∃ F, Digits.Family52 k D p F (Digits.window (p + D))
+def RO0001.Lemma53Construction : Prop :=
+∀ (k M : ℕ),
+  0 < M →
+    ∀ (ξ : ℝ),
+      0 < ξ →
+        ∀ (N : ℕ),
+          ∃ P,
+            N < P ∧
+              P.Coprime M ∧
+                P ≡ 1 [MOD M] ∧
+                  (∃ r, P = r ^ 2) ∧
+                    ∃ D bad,
+                      Digits.Family53 k P ξ D bad ∧ 0 ∈ bad ∧ ∀ (i : Fin k), Digits.coversInt P (D (some i)) (D none)
+structure RO0001.PhaseLaw (M : ℕ) [NeZero M] : Type
+number of parameters: 2
+fields:
+  RO0001.PhaseLaw.weight : ZMod M → ℝ
+  RO0001.PhaseLaw.nonneg : ∀ (x : ZMod M), 0 ≤ self.weight x
+  RO0001.PhaseLaw.normalized : ∑ x, self.weight x = 1
+  RO0001.PhaseLaw.graph : SimpleGraph (ZMod M)
+  RO0001.PhaseLaw.short : ZMod M → Set (ZMod M)
+  RO0001.PhaseLaw.independent : ∀ (t x y : ZMod M), x ∈ self.short t → y ∈ self.short t → ¬self.graph.Adj x y
+constructor:
+  RO0001.PhaseLaw.mk {M : ℕ} [NeZero M] (weight : ZMod M → ℝ) (nonneg : ∀ (x : ZMod M), 0 ≤ weight x)
+    (normalized : ∑ x, weight x = 1) (graph : SimpleGraph (ZMod M)) (short : ZMod M → Set (ZMod M))
+    (independent : ∀ (t x y : ZMod M), x ∈ short t → y ∈ short t → ¬graph.Adj x y) : PhaseLaw M
+def RO0001.PhaseLaw.density : {M : ℕ} → [inst : NeZero M] → PhaseLaw M → (ZMod M → ZMod M → Prop) → ℝ :=
+fun {M} [NeZero M] L E => ↑M * ∑ x, ∑ y, if E x y then L.weight x * L.weight y else 0
+def RO0001.PhaseLaw.hit : {M : ℕ} → [inst : NeZero M] → PhaseLaw M → ZMod M → ZMod M → ZMod M → Prop :=
+fun {M} [NeZero M] L t x y => x + y = t ∧ L.graph.Adj x y ∧ (x ∈ L.short t ∨ y ∈ L.short t)
+def RO0001.PhaseLaw.directed : {M : ℕ} → [inst : NeZero M] → PhaseLaw M → ZMod M → ZMod M → ZMod M → Prop :=
+fun {M} [NeZero M] L t x y => x + y = t ∧ L.graph.Adj x y ∧ x ∈ L.short t ∧ y ∉ L.short t
+@[reducible] def RO0001.Slot : ℕ → Type :=
+fun q => Fin (q ^ 2 + 1)
+def RO0001.Edge.touches : {X : Type} → X × X → X → Prop :=
+fun {X} e x => x = e.1 ∨ x = e.2
+def RO0001.Edge.apart : {X : Type} → X × X → X × X → Prop :=
+fun {X} e f => ∀ (x : X), Edge.touches e x → ¬Edge.touches f x
+def RO0001.Edge.same : {X : Type} → X × X → X × X → Prop :=
+fun {X} e f => e = f ∨ e = f.swap
+def RO0001.Edge.realizes : {X V : Type} → [inst : Add V] → (X → Set V) → X × X → V → Prop :=
+fun {X V} [Add V] P e z => ∃ a ∈ P e.1, ∃ b ∈ P e.2, a + b = z
+def RO0001.price : ℕ → ℕ → ℕ → Prop :=
+fun q n N => ↑q * ↑n = √↑N
+structure RO0001.Matchings {X B : Type} {q : ℕ} (G : SimpleGraph X) (E : B → Slot q → X × X) : Prop
+number of parameters: 5
+fields:
+  RO0001.Matchings.adjacent : ∀ (d : B) (s : Slot q), G.Adj (E d s).1 (E d s).2
+  RO0001.Matchings.disjoint : ∀ (d : B) (s t : Slot q), s ≠ t → Edge.apart (E d s) (E d t)
+  RO0001.Matchings.noRepeat : ∀ (d d' : B), d ≠ d' → ∀ (s t : Slot q), ¬Edge.same (E d s) (E d' t)
+constructor:
+  RO0001.Matchings.mk {X B : Type} {q : ℕ} {G : SimpleGraph X} {E : B → Slot q → X × X}
+    (adjacent : ∀ (d : B) (s : Slot q), G.Adj (E d s).1 (E d s).2)
+    (disjoint : ∀ (d : B) (s t : Slot q), s ≠ t → Edge.apart (E d s) (E d t))
+    (noRepeat : ∀ (d d' : B), d ≠ d' → ∀ (s t : Slot q), ¬Edge.same (E d s) (E d' t)) : Matchings G E
+@[reducible] def RO0001.Candidates : ℕ → Type → Type → Type :=
+fun q X B => B → Slot q → Finset (X × X)
+def RO0001.Blocks.incident : {q : ℕ} → {X B : Type} → Candidates q X B → B → Slot q → X → Prop :=
+fun {q} {X B} A d s x => ∃ e ∈ A d s, Edge.touches e x
+def RO0001.Blocks.sameGroup : {q : ℕ} → {X B : Type} → Candidates q X B → B → X → X → Prop :=
+fun {q} {X B} A d x y => x = y ∨ ∃ s, Blocks.incident A d s x ∧ Blocks.incident A d s y
+structure RO0001.Blocks.Valid {q : ℕ} {X B : Type} (A : Candidates q X B) (G : SimpleGraph X) : Prop
+number of parameters: 5
+fields:
+  RO0001.Blocks.Valid.adjacent : ∀ (d : B) (s : Slot q), ∀ e ∈ A d s, G.Adj e.1 e.2
+  RO0001.Blocks.Valid.disjoint : ∀ (d : B) (s t : Slot q), ∀ e ∈ A d s, ∀ f ∈ A d t, (s, e) ≠ (t, f) → Edge.apart e f
+  RO0001.Blocks.Valid.separate : ∀ (d : B) (s : Slot q),
+      ∀ e ∈ A d s, ∀ (d' : B), d' ≠ d → ¬Blocks.sameGroup A d' e.1 e.2
+constructor:
+  RO0001.Blocks.Valid.mk {q : ℕ} {X B : Type} {A : Candidates q X B} {G : SimpleGraph X}
+    (adjacent : ∀ (d : B) (s : Slot q), ∀ e ∈ A d s, G.Adj e.1 e.2)
+    (disjoint : ∀ (d : B) (s t : Slot q), ∀ e ∈ A d s, ∀ f ∈ A d t, (s, e) ≠ (t, f) → Edge.apart e f)
+    (separate : ∀ (d : B) (s : Slot q), ∀ e ∈ A d s, ∀ (d' : B), d' ≠ d → ¬Blocks.sameGroup A d' e.1 e.2) :
+    Blocks.Valid A G
+def RO0001.Blocks.filled : {q : ℕ} → {X B : Type} → Candidates q X B → Prop :=
+fun {q} {X B} A => ∀ (d : B) (s : Slot q), (A d s).Nonempty
+@[reducible] def RO0001.Coord : Type → ℕ → Type :=
+fun B r => B × Fin 2 ⊕ Fin r
+structure RO0001.Planes (q : ℕ) (X B : Type) : Type 1
+number of parameters: 3
+fields:
+  RO0001.Planes.K : Type
+  RO0001.Planes.fieldK : Field self.K
+  RO0001.Planes.finiteK : Finite self.K
+  RO0001.Planes.orderK : Nat.card self.K = q ^ 2
+  RO0001.Planes.W : Type
+  RO0001.Planes.addW : AddCommGroup self.W
+  RO0001.Planes.moduleW : Module self.K self.W
+  RO0001.Planes.finiteW : Finite self.W
+  RO0001.Planes.dimW : FiniteDimensional self.K self.W
+  RO0001.Planes.finiteDual : Finite (Module.Dual self.K self.W)
+  RO0001.Planes.rest : ℕ
+  RO0001.Planes.basis : Basis (Coord B self.rest) self.K self.W
+  RO0001.Planes.slope : B → Slot q ≃ Option self.K
+  RO0001.Planes.P : X → Submodule self.K (Module.Dual self.K self.W)
+  RO0001.Planes.prices : ∀ (x : X), price q (Nat.card ↥(self.P x)) (Nat.card (Module.Dual self.K self.W))
+constructor:
+  RO0001.Planes.mk {q : ℕ} {X B : Type} (K : Type) [fieldK : Field K] [finiteK : Finite K] (orderK : Nat.card K = q ^ 2)
+    (W : Type) [addW : AddCommGroup W] [moduleW : Module K W] [finiteW : Finite W] [dimW : FiniteDimensional K W]
+    [finiteDual : Finite (Module.Dual K W)] (rest : ℕ) (basis : Basis (Coord B rest) K W)
+    (slope : B → Slot q ≃ Option K) (P : X → Submodule K (Module.Dual K W))
+    (prices : ∀ (x : X), price q (Nat.card ↥(P x)) (Nat.card (Module.Dual K W))) : Planes q X B
+@[reducible] def RO0001.Planes.V : {q : ℕ} → {X B : Type} → Planes q X B → Type :=
+fun {q} {X B} L => Module.Dual L.K L.W
+def RO0001.Planes.axis : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → Fin 2 → L.W :=
+fun {q} {X B} L d i => L.basis (Sum.inl (d, i))
+def RO0001.Planes.generator : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → Slot q → L.W :=
+fun {q} {X B} L d s =>
+  match (L.slope d) s with
+  | none => L.axis d 1
+  | some m => L.axis d 0 + m • L.axis d 1
+def RO0001.Planes.line : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → Slot q → Submodule L.K L.W :=
+fun {q} {X B} L d s => Submodule.span L.K {L.generator d s}
+def RO0001.Planes.plane : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → Submodule L.K L.W :=
+fun {q} {X B} L d => Submodule.span L.K (Set.range (L.axis d))
+def RO0001.Planes.kills : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → Slot q → L.V → Prop :=
+fun {q} {X B} L d s φ => φ (L.generator d s) = 0
+def RO0001.Planes.reads : {q : ℕ} → {X B : Type} → (L : Planes q X B) → B → L.V → Fin 2 → L.K :=
+fun {q} {X B} L d φ i => φ (L.axis d i)
+def RO0001.Planes.realizes : {q : ℕ} → {X B : Type} → (L : Planes q X B) → X × X → L.V → Prop :=
+fun {q} {X B} L e φ => Edge.realizes (fun x => ↑(L.P x)) e φ
+def RO0001.Planes.serves : {q : ℕ} → {X B : Type} → Planes q X B → Candidates q X B → Prop :=
+fun {q} {X B} L A =>
+  (∀ (d : B) (s : Slot q), ∀ e ∈ A d s, ∀ (φ : L.V), L.kills d s φ → L.realizes e φ) ∧
+    ∃ choose,
+      ∀ (d : B) (z : Fin 2 → L.K) (φ : L.V),
+        L.reads d φ = z → L.kills d (choose d z) φ ∧ ∀ e ∈ A d (choose d z), L.realizes e φ
+def RO0001.Planes.exactConstruction : {q : ℕ} → {X B : Type} → Planes q X B → Candidates q X B → Prop :=
+fun {q} {X B} L A =>
+  ∃ h U,
+    Module.finrank L.K L.W = 2 * h + 1 ∧
+      Module.finrank L.K L.V = 2 * h + 1 ∧
+        (∀ (x : X),
+            Module.finrank L.K ↥(L.P x) = h ∧ Module.finrank L.K ↥(U x) = h + 1 ∧ L.P x = (U x).dualAnnihilator) ∧
+          (∀ (d : B), Module.finrank L.K ↥(L.plane d) = 2) ∧
+            (∀ (d : B) (s : Slot q), Module.finrank L.K ↥(L.line d s) = 1 ∧ L.line d s ≤ L.plane d) ∧
+              ∀ (d : B) (s : Slot q),
+                ∀ e ∈ A d s, U e.1 ⊓ U e.2 = L.line d s ∧ ∀ (φ : L.V), L.realizes e φ ↔ L.kills d s φ
+def RO0001.Digits.window : ℕ → Finset ℤ :=
+fun P => Finset.Ico 0 ↑P
+def RO0001.Digits.sumAt : Finset ℤ → Finset ℤ → ℤ → Prop :=
+fun A B z => ∃ a ∈ A, ∃ b ∈ B, a + b = z
+def RO0001.Digits.coversMod : ℕ → Finset ℤ → Finset ℤ → Prop :=
+fun P A B => ∀ r ∈ Digits.window P, ∃ a ∈ A, ∃ b ∈ B, a + b ≡ r [ZMOD ↑P]
+def RO0001.Digits.coversInt : ℕ → Finset ℤ → Finset ℤ → Prop :=
+fun P A B => ∀ r ∈ Digits.window P, Digits.sumAt A B r
+structure RO0001.Digits.Family52 (k D p : ℕ) (F : Fin k → Finset ℤ) (J : Finset ℤ) : Prop
+number of parameters: 5
+fields:
+  RO0001.Digits.Family52.longInside : ∀ (i : Fin k), F i ⊆ Digits.window (p ^ 2)
+  RO0001.Digits.Family52.shortInside : J ⊆ Digits.window (p ^ 2)
+  RO0001.Digits.Family52.interval : ∃ a b, J = Finset.Icc a b
+  RO0001.Digits.Family52.longSize : ∀ (i : Fin k), (F i).card = p + D
+  RO0001.Digits.Family52.shortSize : J.card = p + D
+  RO0001.Digits.Family52.longLong : ∀ (i j : Fin k), i ≠ j → Digits.coversMod (p ^ 2) (F i) (F j)
+  RO0001.Digits.Family52.longShort : ∀ (i : Fin k), Digits.coversInt (p ^ 2) (F i) J
+constructor:
+  RO0001.Digits.Family52.mk {k D p : ℕ} {F : Fin k → Finset ℤ} {J : Finset ℤ}
+    (longInside : ∀ (i : Fin k), F i ⊆ Digits.window (p ^ 2)) (shortInside : J ⊆ Digits.window (p ^ 2))
+    (interval : ∃ a b, J = Finset.Icc a b) (longSize : ∀ (i : Fin k), (F i).card = p + D) (shortSize : J.card = p + D)
+    (longLong : ∀ (i j : Fin k), i ≠ j → Digits.coversMod (p ^ 2) (F i) (F j))
+    (longShort : ∀ (i : Fin k), Digits.coversInt (p ^ 2) (F i) J) : Digits.Family52 k D p F J
+def RO0001.Digits.eventually52 : ℕ → ℕ → Prop :=
+fun k D => ∃ p₀, 0 < p₀ ∧ ∀ (p : ℕ), p₀ ≤ p → p ≡ 1 [MOD D] → ∃ F J, Digits.Family52 k D p F J
+@[reducible] def RO0001.Digits.Kind : ℕ → Type :=
+fun k => Option (Fin k)
+def RO0001.Digits.bit : ℤ → Prop :=
+fun c => c = 0 ∨ c = 1
+def RO0001.Digits.works : ℕ → Finset ℤ → Finset ℤ → ℤ → ℤ → Prop :=
+fun P A B v c => ∀ (e : ℤ), Digits.bit e → Digits.sumAt A B (v - e + ↑P * c)
+structure RO0001.Digits.Family53 (k P : ℕ) (ξ : ℝ) (D : Digits.Kind k → Finset ℤ) (bad : Finset ℤ) : Prop
+number of parameters: 5
+fields:
+  RO0001.Digits.Family53.inside : ∀ (i : Digits.Kind k), D i ⊆ Digits.window P
+  RO0001.Digits.Family53.size : ∀ (i : Digits.Kind k), ↑(D i).card ≤ (1 + ξ) * √↑P
+  RO0001.Digits.Family53.badInside : bad ⊆ Digits.window P
+  RO0001.Digits.Family53.badSize : ↑bad.card ≤ ξ * ↑P
+  RO0001.Digits.Family53.sync : ∀ v ∈ Digits.window P,
+      v ∉ bad →
+        ∀ (i j : Option (Fin k)),
+          i ≠ j → ∃ c, Digits.bit c ∧ (i = none ∨ j = none → c = 0) ∧ Digits.works P (D i) (D j) v c
+constructor:
+  RO0001.Digits.Family53.mk {k P : ℕ} {ξ : ℝ} {D : Digits.Kind k → Finset ℤ} {bad : Finset ℤ}
+    (inside : ∀ (i : Digits.Kind k), D i ⊆ Digits.window P) (size : ∀ (i : Digits.Kind k), ↑(D i).card ≤ (1 + ξ) * √↑P)
+    (badInside : bad ⊆ Digits.window P) (badSize : ↑bad.card ≤ ξ * ↑P)
+    (sync :
+      ∀ v ∈ Digits.window P,
+        v ∉ bad →
+          ∀ (i j : Option (Fin k)),
+            i ≠ j → ∃ c, Digits.bit c ∧ (i = none ∨ j = none → c = 0) ∧ Digits.works P (D i) (D j) v c) :
+    Digits.Family53 k P ξ D bad
+RO0001.PhaseLaw.split_hit {M : ℕ} [NeZero M] (L : PhaseLaw M) (t x y : ZMod M) :
+  L.hit t x y ↔ L.directed t x y ∨ L.directed t y x
+RO0001.PhaseLaw.density_hit {M : ℕ} [NeZero M] (L : PhaseLaw M) (t : ZMod M) :
+  L.density (L.hit t) = 2 * L.density (L.directed t)
+RO0001.Edge.swap_realizes {X V : Type} [AddCommGroup V] (P : X → Set V) (e : X × X) (z : V) (hz : Edge.realizes P e z) :
+  Edge.realizes P e.swap z
+RO0001.price_iff_square (q n N : ℕ) : price q n N ↔ (q * n) ^ 2 = N
+RO0001.Blocks.no_shared_slot {q : ℕ} {X B : Type} (A : Candidates q X B) {G : SimpleGraph X} (h : Blocks.Valid A G)
+  (d d' : B) (hne : d' ≠ d) (s t : Slot q) (e : X × X) (he : e ∈ A d s) (hu : Blocks.incident A d' t e.1)
+  (hv : Blocks.incident A d' t e.2) : False
+RO0001.Planes.kills_iff {q : ℕ} {X B : Type} (L : Planes q X B) (d : B) (s : Slot q) (φ : L.V) :
+  L.kills d s φ ↔ φ ∈ (L.line d s).dualAnnihilator
+RO0001.Planes.extend {q : ℕ} {X B : Type} (L : Planes q X B) (f : Coord B L.rest → L.K) :
+  ∃ φ, ∀ (i : Coord B L.rest), φ (L.basis i) = f i
+RO0001.Planes.pick_kills {q : ℕ} {X B : Type} (L : Planes q X B) (d : B) (z : Fin 2 → L.K) (φ : L.V)
+  (h : L.reads d φ = z) : L.kills d (L.pick d z) φ
+RO0001.Planes.exact_serves {q : ℕ} {X B : Type} (L : Planes q X B) {A : Candidates q X B} (h : L.exactConstruction A) :
+  L.serves A
+RO0001.Planes.usable {q : ℕ} {X B : Type} (L : Planes q X B) {A : Candidates q X B} (h : L.serves A)
+  (ha : Blocks.filled A) (d : B) (z : Fin 2 → L.K) :
+  ∃ s, (A d s).Nonempty ∧ ∀ (φ : L.V), L.reads d φ = z → L.kills d s φ ∧ ∀ e ∈ A d s, L.realizes e φ
+RO0001.exact_to_42 (h : Lemma42Exact) : Lemma42
+RO0001.to_filled (h : Lemma42) : Lemma42Filled
+RO0001.Matchings.singles_filled {q : ℕ} {X B : Type} (E : B → Slot q → X × X) : Blocks.filled (Matchings.singles E)
+RO0001.Matchings.singles_valid {q : ℕ} {X B : Type} {G : SimpleGraph X} (E : B → Slot q → X × X) (h : Matchings G E) :
+  Blocks.Valid (Matchings.singles E) G
+RO0001.filled_to_41 (h : Lemma42Filled) : Theorem41
+RO0001.Digits.mem_window {x : ℤ} {P : ℕ} : x ∈ Digits.window P ↔ 0 ≤ x ∧ x < ↑P
+RO0001.Digits.works_swap {P : ℕ} {A B : Finset ℤ} {v c : ℤ} (h : Digits.works P A B v c) : Digits.works P B A v c
+RO0001.Digits.zero_bad {k P : ℕ} {ξ : ℝ} {D : Digits.Kind k → Finset ℤ} {bad : Finset ℤ}
+  (h : Digits.Family53 k P ξ D bad) (hP : 0 < P) (i : Fin k) : 0 ∈ bad
+RO0001.construction_to_52 (h : Lemma52Construction) : Lemma52
+RO0001.construction_to_53 (h : Lemma53Construction) : Lemma53
+'RO0001.Theorem31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Theorem41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.PhaseOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma42Exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma42Filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma52Construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Lemma53Construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.PhaseLaw.split_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.PhaseLaw.density_hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Edge.swap_realizes' does not depend on any axioms
+'RO0001.price_iff_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Blocks.no_shared_slot' depends on axioms: [propext, Quot.sound]
+'RO0001.Planes.kills_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Planes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Planes.pick_kills' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Planes.exact_serves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Planes.usable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.exact_to_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.to_filled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Matchings.singles_filled' depends on axioms: [propext, Quot.sound]
+'RO0001.Matchings.singles_valid' depends on axioms: [propext, Quot.sound]
+'RO0001.filled_to_41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Digits.mem_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.Digits.works_swap' depends on axioms: [propext, Quot.sound]
+'RO0001.Digits.zero_bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.construction_to_52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RO0001.construction_to_53' depends on axioms: [propext, Classical.choice, Quot.sound]

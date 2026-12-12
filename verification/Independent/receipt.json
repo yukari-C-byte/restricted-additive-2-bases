@@ -1,0 +1,490 @@
+{
+  "commit": "6caaee842e9495688c1567e78c0e68dbb96942aa",
+  "compiler": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "excluded": 8,
+  "inherited_project_objects": 0,
+  "jobs": 3,
+  "modules": {
+    "Audit": {
+      "axioms": {
+        "RO0001.Blocks.no_shared_slot": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RO0001.Digits.mem_window": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Digits.works_swap": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RO0001.Digits.zero_bad": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Edge.swap_realizes": [],
+        "RO0001.Lemma42": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma42Exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma42Filled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma52": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma52Construction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma53": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Lemma53Construction": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Matchings.singles_filled": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RO0001.Matchings.singles_valid": [
+          "propext",
+          "Quot.sound"
+        ],
+        "RO0001.PhaseLaw.density_hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.PhaseLaw.split_hit": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.PhaseOne": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Planes.exact_serves": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Planes.extend": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Planes.kills_iff": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Planes.pick_kills": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Planes.usable": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Theorem31": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.Theorem41": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.construction_to_52": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.construction_to_53": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.exact_to_42": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.filled_to_41": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.price_iff_square": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "RO0001.to_filled": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exit": 0,
+      "source": "df28514982a6c39de711f948da0f62f30e5eea6e077bb9b06feae571500d1406",
+      "warnings": 0
+    },
+    "Bridge.Audit": {
+      "axioms": {
+        "Comparison.allFive": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.carry53": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.digits52": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.exact_iff_42": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.extraTargets": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.historical31": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.historical41": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.iff31": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.long_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.matching41": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.matching41ViaPlanes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.matching_equiv": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.phase31": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.planes42": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "Comparison.registration_exact": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "exit": 0,
+      "source": "41fb694c630dc6dcaf347fa04e41f99064112271a089336864c5881c1e8d2821",
+      "warnings": 0
+    },
+    "Bridge.Carry": {
+      "exit": 0,
+      "source": "895164b695b3ab0407095ea321a93faa9fd9f3952f9963661f80da93418b36dd",
+      "warnings": 0
+    },
+    "Bridge.CarryShape": {
+      "exit": 0,
+      "source": "6d9b1b93864da7f45d0e6fe804da83629dbae5407a7ba746af815ebeb48be304",
+      "warnings": 0
+    },
+    "Bridge.Digits": {
+      "exit": 0,
+      "source": "53f7c4290ff133787afd1c8437df10c680afa7e1826110b625474ac5ef09b392",
+      "warnings": 0
+    },
+    "Bridge.Exact": {
+      "exit": 0,
+      "source": "6852281cfaad4f7ec3015d5296bbbf05974bd6f3ce36c8f029455e7d957d82c2",
+      "warnings": 0
+    },
+    "Bridge.Geometry": {
+      "exit": 0,
+      "source": "9927f82cba5fa1fab10b99341d9e0a306aee0e4ca6bf3ec230554b4e0da9dcba",
+      "warnings": 0
+    },
+    "Bridge.MatchingConverse": {
+      "exit": 0,
+      "source": "b86dfbb71c36ff5a3a9138677935550601aa1486f3136771630a4bd333911730",
+      "warnings": 0
+    },
+    "Bridge.Phase": {
+      "exit": 0,
+      "source": "44d139aee9d26238e4de57be446df7af10f8bf4773c650e39a90e3cb45cd1555",
+      "warnings": 0
+    },
+    "Bridge.PhaseConverse": {
+      "exit": 0,
+      "source": "f58fb0070d2fdec051b361ba5ded4bcff9eec4d83d33a16f93e1cc46d4650126",
+      "warnings": 0
+    },
+    "Bridge.Planes": {
+      "exit": 0,
+      "source": "d57400ec7155e66d2829c67f588ccd36aa6923785275b451b771d46c5a578e3a",
+      "warnings": 0
+    },
+    "Bridge.Registration": {
+      "exit": 0,
+      "source": "4127c4372e5f0c78cb03e4ec52dbe3f46f77236c2bced39733acb9149a4d0a1e",
+      "warnings": 0
+    },
+    "Bridge.Results": {
+      "exit": 0,
+      "source": "cfe4777fecd84311e93ce875e36092fd2689094fd3b975f658e899c29f5393f8",
+      "warnings": 0
+    },
+    "Model": {
+      "exit": 0,
+      "source": "f017eeb759a089aea858949463f3679c52e6ab0485c3599b4b800ceaa5629588",
+      "warnings": 0
+    },
+    "RO0001": {
+      "exit": 0,
+      "source": "05cd561f35126de3c15840895aaf6159e208976b08208c4c81b57b570ca94d58",
+      "warnings": 0
+    },
+    "RO0001.Digits": {
+      "exit": 0,
+      "source": "75bb78f9c99c70f134c934e294842edd6fc839083217c3d71df71a010ac4ee30",
+      "warnings": 0
+    },
+    "RO0001.Links": {
+      "exit": 0,
+      "source": "b22b90166badaeee8eae1f47a19ea0780597d6079521408bbea2b4aae50150cd",
+      "warnings": 0
+    },
+    "RO0001.Matching": {
+      "exit": 0,
+      "source": "8d232d35f10d1f1ccca8ef41dd5d85260398a600cdf65d6c7918ab3e25de02a6",
+      "warnings": 0
+    },
+    "RO0001.Phase": {
+      "exit": 0,
+      "source": "297c4d04a88a79da77195fe69b6f7b73d4e685b72248c9974fba5a6eddbb5390",
+      "warnings": 0
+    },
+    "RO0001.Planes": {
+      "exit": 0,
+      "source": "653d8f0dab1204a3da2005f8efd7c8b302dae57cbe29eed68dc9f0b56c2ec43c",
+      "warnings": 0
+    },
+    "ROCore.Blocks": {
+      "exit": 0,
+      "source": "2eb044967f0093e85390765cf6d98d3455be3e8ee066327e28cbff55f2f00b16",
+      "warnings": 0
+    },
+    "ROCore.BufferResponse": {
+      "exit": 0,
+      "source": "ebb5b231670e7c1dd3d677a71122bb8fd1592a45b54507a5283f0dc7b5bd9ec1",
+      "warnings": 0
+    },
+    "ROCore.Buffers": {
+      "exit": 0,
+      "source": "727e0600f3c724e826dd9dee097303ad3d51d00587c44b4413ebd968b2238c11",
+      "warnings": 0
+    },
+    "ROCore.BuffersPacking": {
+      "exit": 0,
+      "source": "0215ae4d74a4c7fcce235d77a12c3442b9e980852d4fd2b321aa78b5f8b8c07b",
+      "warnings": 1
+    },
+    "ROCore.BuffersSchedule": {
+      "exit": 0,
+      "source": "175f0a631c4f5b1f2f42163c84f9ab49255b50a93d82848fc99ac55ba90e708e",
+      "warnings": 0
+    },
+    "ROCore.Cyclic": {
+      "exit": 0,
+      "source": "40301c4d2fb3d4fc23d686357ab6c32b62d7f4d531a4f9b0b646b8a2be192e20",
+      "warnings": 1
+    },
+    "ROCore.DigitFamily": {
+      "exit": 0,
+      "source": "a08efb0c6a77186f7935be4c98306a3b5174e45e622532bd6999080b59d3abb8",
+      "warnings": 0
+    },
+    "ROCore.DigitShift": {
+      "exit": 0,
+      "source": "1bb1ddb258237b2d6842525ec3d6a779613f16a9e0f49e0e5469b1e802168800",
+      "warnings": 0
+    },
+    "ROCore.DigitWords": {
+      "exit": 0,
+      "source": "fdf5c1ccbe4b1c942955325f404c637ec6dcea4c659bef720d281fb6dd38a5a2",
+      "warnings": 0
+    },
+    "ROCore.Discount": {
+      "exit": 0,
+      "source": "5b814941f5284abfba1741f9b40a2ff2c2110a7072d80b8689039c6360f1434d",
+      "warnings": 0
+    },
+    "ROCore.Matching": {
+      "exit": 0,
+      "source": "6ea9dcc0fbaec1252cb30536a743ba026459be6a5929c50d87ba8a672b533ba1",
+      "warnings": 1
+    },
+    "ROCore.MatchingFamily": {
+      "exit": 0,
+      "source": "0ee70f01dea6a7246fa7b4da87a123754a87e80c53b59ca4566b1ad283d88e89",
+      "warnings": 0
+    },
+    "ROCore.MatchingSlopes": {
+      "exit": 0,
+      "source": "ce856b3bc01d5fbe6f707d65beb8d45beee2c3ba8dbaeb8a333404574e8bf64f",
+      "warnings": 0
+    },
+    "ROCore.Operators": {
+      "exit": 0,
+      "source": "bd7e81b20b63b84a59565fcba29d143854476fa16faed81dc6521eb111fe98dd",
+      "warnings": 0
+    },
+    "ROCore.PhaseDensity": {
+      "exit": 0,
+      "source": "b2d3c33ddbbaee515c792e606aa186aea1cd872db5d5b4d2a18ae0dcfd6fcc29",
+      "warnings": 2
+    },
+    "ROCore.PhaseLocal": {
+      "exit": 0,
+      "source": "40d7d30f1a3268de3226f191c0cc2387d60af31f59dd9090d31d7d10f7e0e8d1",
+      "warnings": 0
+    },
+    "ROCore.PhaseMass": {
+      "exit": 0,
+      "source": "6cf97dd4c39aa424361bba442f183e8e367f76eca96f481fd5f5c546abbda460",
+      "warnings": 3
+    },
+    "ROCore.PhaseProduct": {
+      "exit": 0,
+      "source": "9c5dc13c4cb0fdcd3447c7b7265d7dd96a72b27b592dd9bab4a738a746ae8a8d",
+      "warnings": 2
+    },
+    "ROCore.PhaseTable": {
+      "exit": 0,
+      "source": "9463a9ee14cc4769dc95b3921f4e59cc0ab766334ebcdcc769ede74dd260040e",
+      "warnings": 4
+    },
+    "ROCore.PhaseTheorem": {
+      "exit": 0,
+      "source": "d1a320ce3309bf3139525ca0130840c792483f7440f5f7f20ab4bee01ac7d801",
+      "warnings": 0
+    },
+    "ROCore.PrivateCoordinates": {
+      "exit": 0,
+      "source": "5de2b4337da4bb616980b605f399860cf8c5d1dc63429270f87cdcb518cfa922",
+      "warnings": 0
+    },
+    "ROCore.Recovery": {
+      "exit": 0,
+      "source": "c3bd1bac03b8b8381161df09a272bc8a46d6a597dfd107740f3d87efe2d1972b",
+      "warnings": 0
+    },
+    "ROCore.Singer": {
+      "exit": 0,
+      "source": "a79d254396e9bf5df9c05acf423d42561294cef1ce47b99c32727e8297b1b561",
+      "warnings": 0
+    },
+    "ROCore.Specialization": {
+      "exit": 0,
+      "source": "0ef1c3bc985240febfa2d5df3ad07f413209901c3ca92171d2f574dafb75de9c",
+      "warnings": 0
+    },
+    "ROCore.TagFibers": {
+      "exit": 0,
+      "source": "40f94d026d0d60545df8257d708aeb2f8e079d0dec180481aa02e412124bf8d4",
+      "warnings": 0
+    },
+    "ROCore.TagWords": {
+      "exit": 0,
+      "source": "8b483d6ed06e69cf52e1c733f773124c5f67c1ba2a7249aa0b8602c6f8d36bca",
+      "warnings": 0
+    },
+    "ROCore.Universal": {
+      "exit": 0,
+      "source": "1eb136bd73131d6b815febe6624188fc22d62eef8c2e1b90422a994b0458ffba",
+      "warnings": 0
+    },
+    "ROCore.UniversalLaw": {
+      "exit": 0,
+      "source": "3ead5fa29a2416820762f6d2137c253f0699b7ac2bf168baa422f67ac582b736",
+      "warnings": 0
+    },
+    "SPEC": {
+      "exit": 0,
+      "source": "985f9f9cbea92eb505fde95ef7cb9f58c92ff783b6969285d53bef48d7875b79",
+      "warnings": 0
+    }
+  },
+  "packages": {
+    "Cli": "02dbd02bc00ec4916e99b04b2245b30200e200d0",
+    "LeanSearchClient": "25078369972d295301f5a1e53c3e5850cf6d9d4c",
+    "Qq": "fa4f7f15d97591a9cf3aa7724ba371c7fc6dda02",
+    "aesop": "5d50b08dedd7d69b3d9b3176e0d58a23af228884",
+    "batteries": "f5d04a9c4973d401c8c92500711518f7c656f034",
+    "importGraph": "e6a9f0f5ee3ccf7443a0070f92b62f8db12ae82b",
+    "mathlib": "c44e0c8ee63ca166450922a373c7409c5d26b00b",
+    "plausible": "77e08eddc486491d7b9e470926b3dbe50319451a",
+    "proofwidgets": "c4919189477c3221e6a204008998b0d724f49904"
+  },
+  "required": 25,
+  "threads_per_process": 2,
+  "tracked_package_changes": false,
+  "verifier": "24dc3a5442f34b0beb3e1107c1772a92f83a637141d55bec350674d62bc16f0e"
+}

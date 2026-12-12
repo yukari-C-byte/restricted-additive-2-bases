@@ -1,0 +1,157 @@
+ROCore.PhaseTable.universal_phase (ε : ℝ) (hε : 0 < ε) :
+  ∃ M, ∃ (x : NeZero M), ∃ law, ∀ (t : ZMod M), 1 - ε ≤ ↑(law.ordered t)
+ROCore.PhaseTable.CyclicLaw.ordered_eq_twice {M : ℕ} [NeZero M] (law : ROCore.PhaseTable.CyclicLaw M) (t : ZMod M) :
+  law.ordered t = 2 * law.oriented t
+RO0001.Matching.mc16_5 {D V : Type} [Finite D] [Finite V] (p k : ℕ) [Fact (Nat.Prime p)] (hk : k ≠ 0)
+  (edge : D → Fin ((p ^ k) ^ 2 + 1) × Bool ↪ V) (unique : RO0001.Matching.EdgeUnique edge) :
+  ∃ A x,
+    ∃ (_ : Finite A),
+      ∃ P,
+        (∀ (v : V), (p ^ k * Nat.card ↥(P v)) ^ 2 = Nat.card A) ∧
+          ∀ (d : D) (ψ : A), ∃ i, ∃ x_2 ∈ P ((edge d) (i, false)), ∃ y ∈ P ((edge d) (i, true)), x_2 + y = ψ
+RO0001.Matching.private_slots.{u} {K D V : Type u} [Field K] [Finite K] [Finite D] [Finite V] (q : ℕ)
+  (hq : Nat.card K = q ^ 2) (S : RO0001.Matching.Slots K D V) :
+  ∃ W x x_1,
+    ∃ (_ : FiniteDimensional K W),
+      ∃ P A B,
+        (∀ (v : V), (q * Nat.card ↥(P v)) ^ 2 = Nat.card (Module.Dual K W)) ∧
+          LinearIndependent K (Sum.elim A B) ∧
+            ∀ (d : D) (s : Option K) (l r : V),
+              RO0001.Matching.Eligible S d s l r →
+                ∀ (ψ : Module.Dual K W),
+                  ψ (RO0001.Discount.lineVector (A d) (B d) s) = 0 → ∃ x_3 ∈ P l, ∃ y ∈ P r, x_3 + y = ψ
+ROCore.Cyclic.long_card_le {p D a : ℤ} : (ROCore.Cyclic.long p D a).card ≤ p.toNat + D.toNat
+ROCore.Cyclic.factorial_pair (k i j : ℕ) (hij : j < i) (hik : i ≤ k) (h r t : ℤ) (hh : 1 < h)
+  (hr : 0 ≤ r ∧ r < 1 + ↑k.factorial * h) :
+  let D := ↑k.factorial;
+  let p := 1 + D * h;
+  ∃ u ∈ ROCore.Cyclic.long p D (-↑i * h), ∃ v ∈ ROCore.Cyclic.long p D (-↑j * h), u + v ≡ r + p * t [ZMOD p * p]
+ROCore.Cyclic.factorial_short (k i : ℕ) (hi : 0 < i) (hik : i ≤ k) (h r t : ℤ) (hh : 1 < h)
+  (hr : 0 ≤ r ∧ r < 1 + ↑k.factorial * h) (ht : 0 ≤ t ∧ t < 1 + ↑k.factorial * h) :
+  let D := ↑k.factorial;
+  let p := 1 + D * h;
+  ∃ u ∈ ROCore.Cyclic.long p D (-↑i * h), ∃ v ∈ Finset.Ico 0 (p + D), u + v = r + p * t
+ROCore.Buffers.exists_buffers (k M H : ℕ) (hk : 0 < k) (hM : 0 < M) (η ε : ℝ) (hη : 0 < η) (hε : 0 < ε) :
+  ∃ P,
+    H < P ∧
+      P.Coprime M ∧
+        ∃ W,
+          (∀ (i : Fin k), ↑(W.outer i).card ≤ (1 + ε) * √↑P) ∧
+            ↑W.middle.card ≤ (1 + ε) * √↑P ∧ ∀ (i j : Fin k), j < i → ↑(W.bad i j).card < η * ↑P
+ROCore.BufferResponse.bad_size {k P : ℕ} (W : ROCore.Buffers.System k P) (η : ℝ) (hη : 0 ≤ η)
+  (hb : ∀ (i j : Fin k), j < i → ↑(W.bad i j).card ≤ η * ↑P) : ↑(ROCore.BufferResponse.bad W).card ≤ 1 + ↑k ^ 2 * η * ↑P
+ROCore.BufferResponse.response {k P : ℕ} (W : ROCore.Buffers.System k P) (t : Fin P)
+  (ht : t ∉ ROCore.BufferResponse.bad W) :
+  ∃ out,
+    (∀ (i : Fin k), out none (some i) = false ∧ out (some i) none = false) ∧
+      ∀ (i j : Option (Fin k)),
+        i ≠ j →
+          ∀ (c : Bool),
+            ∃ a ∈ ROCore.BufferResponse.row W i,
+              ∃ b ∈ ROCore.BufferResponse.row W j,
+                a + b + RO0001.Recovery.bit c = ↑↑t + ↑P * RO0001.Recovery.bit (out i j)
+def RO0001.PhaseOne : Prop :=
+RO0001.Theorem31 ∧ RO0001.Theorem41 ∧ RO0001.Lemma42 ∧ RO0001.Lemma52 ∧ RO0001.Lemma53
+def RO0001.Theorem31 : Prop :=
+∀ (ε : ℝ),
+  0 < ε →
+    ∃ M, ∃ (x : NeZero M), ∃ L, ∀ (t : ZMod M), 1 - ε ≤ L.density (L.hit t) ∧ (1 - ε) / 2 ≤ L.density (L.directed t)
+def RO0001.Theorem41 : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (E : B → RO0001.Slot q → X × X),
+      RO0001.Matchings G E →
+        ∃ V x,
+          ∃ (_ : Finite V),
+            ∃ P,
+              (∀ (x_2 : X), RO0001.price q (Nat.card ↥(P x_2)) (Nat.card V)) ∧
+                ∀ (d : B) (z : V), ∃ s, RO0001.Edge.realizes (fun x_2 => ↑(P x_2)) (E d s) z
+def RO0001.Lemma42 : Prop :=
+∀ (q : ℕ),
+  IsPrimePow q →
+    ∀ (X B : Type) [inst : Finite X] [inst : Finite B] (G : SimpleGraph X) (A : RO0001.Candidates q X B),
+      RO0001.Blocks.Valid A G → ∃ L, L.serves A
+def RO0001.Lemma52 : Prop :=
+∀ (k : ℕ), ∃ D, 0 < D ∧ RO0001.Digits.eventually52 k D
+def RO0001.Lemma53 : Prop :=
+∀ (k M : ℕ),
+  0 < M → ∀ (ξ : ℝ), 0 < ξ → ∀ (N : ℕ), ∃ P, N < P ∧ P.Coprime M ∧ ∃ D bad, RO0001.Digits.Family53 k P ξ D bad
+def Comparison.Historical31 : Prop :=
+∀ (ε : ℝ), 0 < ε → ∃ M, ∃ (x : NeZero M), ∃ law, ∀ (t : ZMod M), 1 - ε ≤ ↑(law.ordered t)
+def Comparison.Historical41 : Prop :=
+∀ {D V : Type} [inst : Finite D] [inst : Finite V] (p k : ℕ) [inst : Fact (Nat.Prime p)],
+  k ≠ 0 →
+    ∀ (edge : D → Fin ((p ^ k) ^ 2 + 1) × Bool ↪ V),
+      RO0001.Matching.EdgeUnique edge →
+        ∃ A x,
+          ∃ (_ : Finite A),
+            ∃ P,
+              (∀ (v : V), (p ^ k * Nat.card ↥(P v)) ^ 2 = Nat.card A) ∧
+                ∀ (d : D) (ψ : A), ∃ i, ∃ x_2 ∈ P ((edge d) (i, false)), ∃ y ∈ P ((edge d) (i, true)), x_2 + y = ψ
+Comparison.allFive : RO0001.PhaseOne
+Comparison.extraTargets :
+  RO0001.Lemma42Exact ∧ RO0001.Lemma42Filled ∧ RO0001.Lemma52Construction ∧ RO0001.Lemma53Construction
+Comparison.iff31 : Comparison.Historical31 ↔ RO0001.Theorem31
+Comparison.matching_equiv : Comparison.Historical41 ↔ RO0001.Theorem41
+Comparison.registration_exact {q : ℕ} {X B : Type} {G : SimpleGraph X} {K : Type} {A : RO0001.Candidates q X B}
+  (h : RO0001.Blocks.Valid A G) (σ : B → RO0001.Slot q ≃ Option K) :
+  ∃ S,
+    (∀ (d : B) (x y : X), S.group d x = S.group d y ↔ RO0001.Blocks.sameGroup A d x y) ∧
+      ∀ (d : B) (s : RO0001.Slot q), ∀ e ∈ A d s, RO0001.Matching.Eligible S d ((σ d) s) e.1 e.2
+Comparison.exact_iff_42 : RO0001.Lemma42Exact ↔ RO0001.Lemma42
+Comparison.long_exact (p D a : ℤ) (hp : 1 < p) (hle : D ≤ p) : (ROCore.Cyclic.long p D a).card = p.toNat + D.toNat
+Comparison.Carry.common_output {k P : ℕ} (W : ROCore.Buffers.System (k + 1) P) (t : Fin P)
+  (ht : t ∉ ROCore.BufferResponse.bad W) (i j : RO0001.Digits.Kind k) (hne : i ≠ j) :
+  ∃ c,
+    RO0001.Digits.bit c ∧
+      (i = none ∨ j = none → c = 0) ∧
+        RO0001.Digits.works P (ROCore.BufferResponse.row W (Comparison.Carry.extend i))
+          (ROCore.BufferResponse.row W (Comparison.Carry.extend j)) (↑↑t) c
+'Comparison.iff31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.matching_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.registration_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.exact_iff_42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.long_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.phase31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.matching41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.planes42' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.matching41ViaPlanes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.digits52' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.carry53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.allFive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.extraTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.historical31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Comparison.historical41' depends on axioms: [propext, Classical.choice, Quot.sound]
+reach Comparison.phase31 -> ROCore.PhaseTable.universal_phase PASS
+reach Comparison.phase31 -> ROCore.PhaseTable.CyclicLaw.ordered_eq_twice PASS
+reach Comparison.matching41 -> RO0001.Matching.mc16_5 PASS
+reach Comparison.planes42 -> RO0001.Matching.private_slots PASS
+reach Comparison.digits52 -> ROCore.Cyclic.factorial_pair PASS
+reach Comparison.digits52 -> ROCore.Cyclic.factorial_short PASS
+reach Comparison.digits52 -> ROCore.Cyclic.long_in_aperture PASS
+reach Comparison.digits52 -> Comparison.long_exact PASS
+exclude Comparison.digits52 -> ROCore.Cyclic.long_card_le PASS
+reach Comparison.carry53 -> ROCore.Buffers.exists_buffers PASS
+reach Comparison.carry53 -> ROCore.BufferResponse.bad_size PASS
+reach Comparison.carry53 -> ROCore.BufferResponse.response PASS
+reach Comparison.allFive -> ROCore.PhaseTable.universal_phase PASS
+reach Comparison.allFive -> ROCore.PhaseTable.CyclicLaw.ordered_eq_twice PASS
+reach Comparison.allFive -> RO0001.Matching.mc16_5 PASS
+reach Comparison.allFive -> RO0001.Matching.private_slots PASS
+reach Comparison.allFive -> ROCore.Cyclic.factorial_pair PASS
+reach Comparison.allFive -> ROCore.Cyclic.factorial_short PASS
+reach Comparison.allFive -> ROCore.Cyclic.long_in_aperture PASS
+reach Comparison.allFive -> Comparison.long_exact PASS
+reach Comparison.allFive -> ROCore.Buffers.exists_buffers PASS
+reach Comparison.allFive -> ROCore.BufferResponse.bad_size PASS
+reach Comparison.allFive -> ROCore.BufferResponse.response PASS
+reach Comparison.reverse31 -> Comparison.rationalApprox PASS
+exclude Comparison.reverse31 -> ROCore.PhaseTable.universal_phase PASS
+exclude Comparison.reverse31 -> Comparison.phase31 PASS
+exclude Comparison.reverse41 -> RO0001.Matching.mc16_5 PASS
+exclude Comparison.reverse41 -> Comparison.matching41 PASS
+reach Comparison.to_exact42 -> Comparison.exactEdge PASS
+exclude Comparison.to_exact42 -> RO0001.Matching.private_slots PASS
+exclude Comparison.to_exact42 -> Comparison.planes42 PASS
+reach Comparison.carryShape53 -> ROCore.Buffers.scheduled PASS
+exclude Comparison.carryShape53 -> ROCore.Buffers.exists_buffers PASS

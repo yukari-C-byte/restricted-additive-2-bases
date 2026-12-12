@@ -42,10 +42,14 @@ $I_{p^2-1}$ in the integers.
 \end{lemma}
 
 \begin{proof}
-Take $D=(k+1)!$, $a_i=iD^{-1}\pmod p$. Brackets $[x]_p$ denote least
-nonnegative residues. The main points of $F_i$ are
-$x+p[a_i x]_p$, $0\le x<p$; for $p-D\le x<p$ add
-$x+p[a_ix-1]_p$. For target $r+pt$, $0\le r,t<p$, and $i>j$, solve
+Take $D=(k+1)!$, $p\ge D+2$ and $a_i=iD^{-1}\pmod p$.
+Write $[x]_p$ for the least nonnegative residue. Put in $F_i$ the main
+points $x+p[a_ix]_p$ for $0\le x<p$ and the extra points
+$x+p[a_ix-1]_p$ for $p-D\le x<p$. Reduction modulo $p$ recovers $x$.
+At each of the last $D$ values of $x$ the two high digits differ,
+so $|F_i|=p+D$.
+
+For target $r+pt$, $0\le r,t<p$, and $i>j$, solve
 $(a_i-a_j)x+a_jr=t\bmod p$. The coefficient is a unit with inverse
 $d=D/(i-j)\bmod p$. If the solution $x_0\le r$ the main points at
 $x_0,[r-x_0]_p$ work. Otherwise try $x_1=[x_0-d]_p$. If $x_1>r$ the
@@ -311,8 +315,9 @@ with both row bounds and at most $\beta H$ unusable addresses per layer.
 
 \paragraph{Registration in private planes.}
 Use one plane of Lemma~\ref{lem:private-slots} per retained outer block
-and per retained mixed address. Each outer slot holds alternative edges
-of the same colour pair, one per address. A registered outer edge cannot
+and per retained mixed address. Every slot is occupied. The perfect
+matchings give each outer slot one edge per address, all of the same
+colour pair. A registered outer edge cannot
 have both ends in the same group of any other outer block: it would
 either be an actual edge at an address of that block, or have its sum
 in the discard set as a cross-sum. Both possibilities contradict its

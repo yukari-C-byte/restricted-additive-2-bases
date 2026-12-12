@@ -1,5 +1,7 @@
 # Reproduce the core proof
 
+For the five new specifications and their proofs, use the [separate comparison guide](Independent/README.md). It rebuilds the necessary subset of the core and checks the two joint results. The procedure below reproduces the original core build.
+
 Run the commands from the repository root in a disposable checkout with Git, Python 3.9 or newer, and the full Lean toolchain `leanprover/lean4:v4.19.0` on the executable search path. The exact compiler commit is `6caaee842e9495688c1567e78c0e68dbb96942aa`. Lake reports `5.0.0-6caaee8`. On Windows, install `pywin32` in the Python environment used for the serial rebuild. Linux and macOS use the Python standard library. Independent reproduction requires local space for the toolchain, Git checkouts, Mathlib's compilation cache, and the fresh project objects.
 
 1. Verify the 106 project module sources, the package and the lock offline.

@@ -105,13 +105,14 @@ line. In this setting all ends assigned to the same slot form one
 group in that block, and unmatched vertices remain singletons.
 
 \begin{lemma}[Private planes and alternative edges]\label{lem:private-slots}
-In a block one may put several candidate edges in the same slot (line).
+Each slot (line) of a block may hold zero or more candidate edges.
 Assume the edges of the block are vertex-disjoint and that on every
 registered edge its ends occupy distinct groups in every other block.
-Then every candidate in the slot realizes every functional killing its
-line, with the same vertex prices as above. The slot can be chosen
-using only two $K$-coordinates of the requested functional; all other
-coordinates may be specified afterwards.
+With the same vertex prices as above, each candidate realizes every
+functional vanishing on its line. Two private $K$-coordinates suffice
+to select a line on which the functional vanishes, whatever the remaining
+coordinates. If every slot in the block is occupied, the selected slot
+contains a candidate.
 \end{lemma}
 
 \begin{proof}
@@ -125,3 +126,6 @@ dual coordinates. The two private entries determine the restriction to
 the plane. Choose a line on which this restriction vanishes. The
 functional vanishes on that line for every choice of its remaining entries.
 \end{proof}
+
+If a slot is empty, a nonzero restriction with that line as kernel
+vanishes on no occupied line.
